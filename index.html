@@ -1,75 +1,144 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <link rel="stylesheet" href="style.css">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Назв. сайта — делитесь искусством со всеми!</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PureVPN - Главная</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="header">
-        
-        <!--Кнопки шапки-->
-        <div class="header-content">
-            <button class="btn-publish">Опубликовать</button>
-            <div class="logo">Название сайта</div>
-            <div class="auth-block">
-                <!--Режим неавторизированного (гостя)-->
-                <div class="guest-mode auth-buttons">
-                    <button class="btn-register">Регистрация</button>
-                    <button class="btn-login">Войти</button>
-                </div>
-                <!--Режим авторизированного-->
-                <div class="user-mode auth-buttons">
-                    <button class="btn-logout">Выйти</button>
-                </div>
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <a class="brand" href="index.html"><img src="images/logo.png" alt="" class="brand-logo"> PureVPN</a>
+      <nav class="menu">
+        <a class="menu-link" href="index.html#plans">Тарифы</a>
+        <a class="menu-link" href="setup.html">Настройка</a>
+        <a class="btn btn-ghost btn-sm" href="checkout.html">Оплата</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="wrap">
+
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Быстрый и стабильный VPN</h1>
+          <p>Защитите подключение на компьютере и смартфоне. Выберите тариф и начните с простой настройки.</p>
+          <a class="btn btn-accent" href="#plans">Выбрать тариф</a>
+        </div>
+        <img class="hero-image" src="images/hero-vpn.png" alt="Иллюстрация защищённого подключения к интернету">
+      </section>
+
+      <section id="plans">
+        <h2 class="section-title">Тарифы</h2>
+        <div class="cards-row">
+
+          <article class="box">
+            <div class="plan-head">
+              <h2>1 Месяц</h2>
             </div>
-        </div>
-    </header>
-    <!--Тело сайта-->
-    <main class="body-content">
-        <div class="banner">
-            <!--КНОПОЧКИ!!!!!!!!!!!!!!!!!!!!!!!!!-->
-        </div>
-        <!--ПАГИНАЦИЯ СВЕРХУ-->
-        <div class="transitions-top">
-            <nav class="pagination">
-                <a href="#" class="page-link active">1</a>
-                <!--По мере добавления работ будут пополняться-->
-            </nav>
-        </div>
+            <p class="cost">300 ₽ <span>/ мес</span></p>
+            <ul class="perk-list">
+              <li>Безлимитный трафик</li>
+              <li>До 5 устройств</li>
+              <li>Базовая скорость</li>
+            </ul>
+            <a class="btn btn-ghost btn-full box-cta" href="checkout.html">Купить</a>
+          </article>
 
-        <div class="arts"> <!--15 штук-->
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-            <div class="art-card"></div>
-        </div>
+          <article class="box box-top">
+            <div class="plan-head">
+              <h2>1 Год</h2>
+              <span class="tag">Популярный</span>
+            </div>
+            <p class="cost">150 ₽ <span>/ мес</span></p>
+            <ul class="perk-list">
+              <li>Безлимитный трафик</li>
+              <li>До 10 устройств</li>
+              <li>Скорость до 10 Гбит/с</li>
+            </ul>
+            <a class="btn btn-accent btn-full box-cta" href="checkout.html">Купить</a>
+          </article>
 
-        <!--ПАГИНАЦИЯ СНИЗУ-->
-        <div class="transitions-bottom">
-            <nav class="pagination">
-                <a href="#" class="page-link active">1</a>
-                <!--По мере добавления работ будут пополняться-->
-            </nav>
+          <article class="box">
+            <div class="plan-head">
+              <h2>2 Года</h2>
+            </div>
+            <p class="cost">100 ₽ <span>/ мес</span></p>
+            <ul class="perk-list">
+              <li>Безлимитный трафик</li>
+              <li>Безлимит устройств</li>
+              <li>Максимальная скорость</li>
+            </ul>
+            <a class="btn btn-ghost btn-full box-cta" href="checkout.html">Купить</a>
+          </article>
+
         </div>
-        
-    </main>
-    <!--Футер-->
-    <footer class="footer">
-        <p>© 2026 «НАЗВАНИЕ САЙТА». Все права защищены. </p>
-    </footer>
+      </section>
+
+      <section class="section-gap">
+        <h2 class="section-title">Почему выбирают нас</h2>
+        <div class="cards-row">
+
+          <article class="box">
+            <h3>Высокая скорость</h3>
+            <p>Оптимизированные маршруты для видео, игр и ежедневной работы без лишних задержек.</p>
+          </article>
+
+          <article class="box">
+            <h3>Простая настройка</h3>
+            <p>Подробная инструкция под популярные системы — запуск занимает меньше минуты.</p>
+          </article>
+
+          <article class="box">
+            <h3>Гибкие тарифы</h3>
+            <p>Можно взять подписку на месяц для теста или выбрать выгодный план на год и дольше.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="section-gap">
+        <h2 class="section-title">Частые вопросы</h2>
+        <div class="faq-list">
+
+          <article class="faq-item">
+            <h3>Сколько устройств можно подключить?</h3>
+            <p>Зависит от тарифа: от 5 устройств на месячном плане до безлимита на 2 года.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Как быстро активируется доступ?</h3>
+            <p>Сразу после оформления заказа на странице оплаты.</p>
+          </article>
+
+          <article class="faq-item">
+            <h3>Где посмотреть инструкцию по запуску?</h3>
+            <p>На отдельной странице <a class="inline-link" href="setup.html">Настройка</a> в верхнем меню.</p>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <div>
+        <strong>PureVPN</strong>
+        <p>Надёжное подключение без лишних настроек.</p>
+      </div>
+      <div>
+        <a href="index.html">Главная</a> ·
+        <a href="setup.html">Настройка</a> ·
+        <a href="checkout.html">Оплата</a>
+        <p>© 2026 PureVPN</p>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>

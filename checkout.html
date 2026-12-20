@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PureVPN - Оплата</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-row">
+      <a class="brand" href="index.html"><img src="images/logo.png" alt="" class="brand-logo"> PureVPN</a>
+      <nav class="menu">
+        <a class="menu-link" href="index.html">Главная</a>
+        <a class="menu-link" href="index.html#plans">Тарифы</a>
+        <a class="btn btn-ghost btn-sm" href="checkout.html">Оплата</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="wrap">
+
+      <div class="intro">
+        <h1>Оплата подписки</h1>
+        <p>Заполните поля для оформления доступа</p>
+      </div>
+
+      <div class="box pay-box">
+        <form action="index.html" method="get">
+          <div class="field">
+            <label for="plan">Выберите тариф</label>
+            <select id="plan" name="plan" required>
+              <option value="month">1 месяц — 300 ₽/мес</option>
+              <option value="year">1 год — 150 ₽/мес</option>
+              <option value="two-years">2 года — 100 ₽/мес</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="name@example.com" required>
+          </div>
+
+          <div class="field">
+            <label for="card">Номер карты</label>
+            <input type="text" id="card" placeholder="0000 0000 0000 0000" required>
+          </div>
+
+          <div class="two-cols">
+            <div class="field">
+              <label for="exp">Срок действия</label>
+              <input type="text" id="exp" placeholder="MM/YY" required>
+            </div>
+            <div class="field">
+              <label for="cvv">CVV</label>
+              <input type="password" id="cvv" placeholder="123" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-accent btn-full">Оплатить</button>
+        </form>
+
+        <div class="back-wrap">
+          <a href="index.html">← Назад к тарифам</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-row">
+      <div>
+        <strong>PureVPN</strong>
+        <p>Надёжное подключение без лишних настроек.</p>
+      </div>
+      <div>
+        <a href="index.html">Главная</a> ·
+        <a href="index.html#plans">Тарифы</a> ·
+        <a href="setup.html">Настройка</a>
+        <p>© 2026 PureVPN</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

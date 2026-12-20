@@ -1,21 +1,405 @@
-.body-content{
-    width: 100%; /* <- Для адаптивности под разные экранные формы*/
-    max-width: 1440px;
-    margin: 0 auto;
-
-    padding: 0px 120px;
-    box-sizing: border-box;
+* {
+  box-sizing: border-box;
 }
-.transitions-top{
-    display: flex;
-    justify-content: center;/*Блок с пагинацией по центру*/
-    margin-top: clamp(40px, 5vw, 83px); 
-    margin-bottom: 30.87px; 
-}
-.transitions-bottom {
-    display: flex;
-    justify-content: center;
-    margin-top: 30.87px;
-    margin-bottom: clamp(50px, 8vw, 122px);
 
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #0e1116, #102725);
+  color: #e6edf3;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* хедер */
+.topbar {
+  background-color: #151a22;
+  border-bottom: 1px solid #262f3d;
+  padding: 16px 0;
+}
+
+.topbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #2dd4bf;
+  letter-spacing: 0.5px;
+}
+
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.menu-link {
+  color: #9ba7b4;
+  font-size: 15px;
+}
+
+.menu-link:hover {
+  color: #ffffff;
+}
+
+/* кнопки */
+.btn {
+  display: inline-block;
+  padding: 11px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 14px;
+}
+
+.btn-full {
+  display: block;
+  width: 100%;
+}
+
+.btn-accent {
+  background-color: #2dd4bf;
+  color: #081214;
+}
+
+.btn-accent:hover {
+  background-color: #22b8a5;
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border-color: #364152;
+  color: #e6edf3;
+}
+
+.btn-ghost:hover {
+  border-color: #2dd4bf;
+  color: #2dd4bf;
+}
+
+/* контент */
+.content {
+  flex: 1 0 auto;
+  padding: 56px 0;
+}
+
+.section-gap {
+  margin-top: 56px;
+}
+
+.intro {
+  max-width: 640px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 56px;
+  padding: 28px;
+  background-color: #151a22;
+  border: 1px solid #262f3d;
+  border-radius: 14px;
+}
+
+.hero-copy { flex: 1 1 0; }
+.hero-copy h1 { margin: 0 0 12px; font-size: 36px; line-height: 1.2; }
+.hero-copy p { margin: 0 0 22px; color: #8b98a5; font-size: 17px; }
+.hero-image { display: block; width: 52%; max-height: 320px; object-fit: cover; border-radius: 10px; }
+.inline-link { color: #2dd4bf; }
+.inline-link:hover { color: #ffffff; }
+
+.intro h1 {
+  margin: 0 0 12px;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.intro p {
+  margin: 0;
+  font-size: 17px;
+  color: #8b98a5;
+}
+
+.section-title {
+  margin: 0 0 24px;
+  font-size: 24px;
+  text-align: center;
+}
+
+/* тарифы и тд */
+.cards-row {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.box {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  background-color: #151a22;
+  border: 1px solid #262f3d;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.box-top {
+  border-color: #2dd4bf;
+  background-color: #172029;
+}
+
+.plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.plan-head h2,
+.box h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.box p {
+  margin: 0;
+  color: #8b98a5;
+  font-size: 15px;
+}
+
+.tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: #081214;
+  background-color: #2dd4bf;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.cost {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 20px;
+  color: #ffffff;
+}
+
+.cost span {
+  font-size: 15px;
+  font-weight: 400;
+  color: #8b98a5;
+}
+
+.perk-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px;
+  color: #b7c2ce;
+}
+
+.perk-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid #212936;
+}
+
+.perk-list li:last-child {
+  border-bottom: none;
+}
+
+.steps-list {
+  padding-left: 20px;
+  margin: 12px 0 0;
+  color: #b7c2ce;
+}
+
+.steps-list li {
+  margin-bottom: 8px;
+}
+
+.box-cta {
+  margin-top: auto;
+}
+
+/* FAQ */
+.faq-list {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.faq-item {
+  background-color: #151a22;
+  border: 1px solid #262f3d;
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.faq-item h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.faq-item p {
+  margin: 0;
+  font-size: 15px;
+  color: #8b98a5;
+}
+
+/* Форма оплаты */
+.pay-box {
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #b7c2ce;
+}
+
+.field input {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 15px;
+  color: #ffffff;
+  background-color: #0e1116;
+  border: 1px solid #2d3748;
+  border-radius: 8px;
+}
+
+.field select {
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 15px;
+  color: #ffffff;
+  background-color: #0e1116;
+  border: 1px solid #2d3748;
+  border-radius: 8px;
+}
+
+.field input:focus {
+  outline: none;
+  border-color: #2dd4bf;
+}
+
+.two-cols {
+  display: flex;
+  gap: 12px;
+}
+
+.two-cols .field {
+  flex: 1 1 0;
+}
+
+.back-wrap {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.back-wrap a {
+  font-size: 14px;
+  color: #8b98a5;
+}
+
+.back-wrap a:hover {
+  color: #2dd4bf;
+}
+
+/* футер */
+.foot {
+  background-color: #151a22;
+  border-top: 1px solid #262f3d;
+  padding: 22px 0;
+  margin-top: auto;
+  font-size: 14px;
+  color: #8b98a5;
+}
+
+.foot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.foot a {
+  color: #8b98a5;
+}
+
+.foot a:hover {
+  color: #ffffff;
+}
+
+.foot p {
+  margin: 4px 0 0;
+}
+
+/* адаптив */
+@media (max-width: 768px) {
+  .intro h1 {
+    font-size: 28px;
+  }
+
+  .cards-row {
+    flex-direction: column;
+  }
+
+  .hero { flex-direction: column; padding: 20px; }
+  .hero-copy h1 { font-size: 28px; }
+  .hero-image { width: 100%; max-height: 240px; }
+
+  .foot-row {
+    flex-direction: column;
+    text-align: center;
+  }
 }
