@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="member-layout">
+  <aside class="member-sidebar" aria-label="Личный кабинет">
+    <a class="sidebar-person" href="{{ url_for('cabinet') }}">{{ avatar(viewer, 'avatar-medium') }}<span><strong>{{ viewer['name'] }}</strong><small>Личный кабинет</small></span></a>
+    <nav class="member-menu" aria-label="Разделы личного кабинета">
+      <a href="{{ url_for('author_cabinet') }}" {% if request.endpoint in ('author_cabinet','add_suit','profile.create_collection') %}class="active" aria-current="page"{% endif %}><span class="menu-symbol" aria-hidden="true">▦</span>Мои объявления</a>
+      <a href="{{ url_for('cabinet') }}" {% if request.endpoint=='cabinet' %}class="active" aria-current="page"{% endif %}><span class="menu-symbol" aria-hidden="true">⚙</span>Настройки</a>
+      <a href="{{ url_for('profile.conversations') }}" {% if request.endpoint in ('profile.conversations','profile.conversation_detail') %}class="active" aria-current="page"{% endif %}><span class="menu-symbol" aria-hidden="true">✉</span>Сообщения<span class="message-unread-badge" data-unread-badge {% if not unread_count %}hidden{% endif %}>{{ unread_count if unread_count else "" }}</span></a>
+      <a href="{{ url_for('profile.favorites') }}" {% if request.endpoint=='profile.favorites' %}class="active" aria-current="page"{% endif %}><span class="menu-symbol" aria-hidden="true">♡</span>Избранное<span class="menu-count" data-saved-count>{{ saved_count }}</span></a>
+      <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit"><span class="menu-symbol" aria-hidden="true">↗</span>Выход</button></form>
+    </nav>
+    <p class="sidebar-note">Покупайте.<br>Продавайте.<br>Сохраняйте.</p>
+  </aside>
+  <main class="member-main" id="main">
+    <div class="member-heading"><div><p class="page-eyebrow">Ваш профиль</p><h1>{% block page_title %}{% endblock %}</h1><p class="muted">{% block page_description %}{% endblock %}</p></div><div class="page-actions">{% block page_actions %}{% endblock %}</div></div>
+    {% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="{{ 'error-message' if category=='error' else 'success-message' }}" role="status">{{ message }}</div>{% endfor %}{% endwith %}
+    {% block member_content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

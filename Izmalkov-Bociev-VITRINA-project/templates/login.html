@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Вход</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header class="header"><a href="/" class="back-link">На главную</a></header>
+<main class="auth-page"><div class="auth-container"><div class="auth-title"><span class="section-label">АВТОРИЗАЦИЯ</span><h1>Вход</h1><p>Войдите в свой аккаунт</p></div>
+{% if current_account %}<div class="success-message">Сейчас вы вошли как <strong>{{ current_account['name'] }}</strong>. Чтобы зайти под другим аккаунтом в этом браузере, укажите новые данные ниже или нажмите «Выйти» в личном кабинете. На другом устройстве вход независимый.</div>{% endif %}
+<form class="auth-form" method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if error %}<div class="error-message">{{ error }}</div>{% endif %}
+<label>Email<input type="email" name="email" placeholder="Введите email" autocomplete="email" required></label>
+<label>Пароль<input type="password" name="password" placeholder="Введите пароль" autocomplete="current-password" required></label>
+<button type="submit" class="primary-button full-width">Войти</button>
+<div class="form-footer"><a href="{{ url_for('forgot_password') }}">Забыли пароль?</a></div>
+<div class="form-footer">Нет аккаунта? <a href="/register">Зарегистрироваться</a></div>
+<a href="{{ url_for('admin_login') }}" class="secondary-button full-width">Я администратор</a></form></div></main></body></html>

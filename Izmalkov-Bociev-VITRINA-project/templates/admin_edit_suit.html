@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Редактирование карточки — VITRINA</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><header class="cabinet-header"><a class="admin-back-link" href="{{ url_for('admin_dashboard') }}">← Панель администратора</a></header>
+<main class="admin-page"><div class="admin-container"><div class="admin-topline"><div><span class="section-label">УПРАВЛЕНИЕ КАТАЛОГОМ</span><h1>Редактирование карточки</h1><p>ID карточки: {{ suit['id'] }}</p></div></div>
+{% if error %}<div class="error-message">{{ error }}</div>{% endif %}
+<section class="admin-card"><form method="POST" class="cabinet-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Название<input name="title" value="{{ suit['title'] }}" maxlength="150" required></label>
+<label>Категория<select name="category">{% for option in ['Одежда и обувь','Электроника','Для дома','Транспорт','Другое'] %}<option value="{{ option }}" {% if suit['category']==option %}selected{% endif %}>{{ option }}</option>{% endfor %}</select></label>
+<label>Артикул<input name="article_number" value="{{ suit['article_number'] or '' }}"></label>
+<label>Бренд<input name="brand" value="{{ suit['brand'] or '' }}"></label>
+<label>Цвет<input name="color" value="{{ suit['color'] or '' }}"></label>
+<label>Материал / комплектация<input name="fabric_composition" value="{{ suit['fabric_composition'] or '' }}"></label>
+<label>Состояние<input name="silhouette" value="{{ suit['silhouette'] or '' }}"></label>
+<label>Дополнительно<input name="season" value="{{ suit['season'] or '' }}"></label>
+<label>Размер / характеристики<input name="sizes" value="{{ suit['sizes'] or '' }}"></label>
+<label>Модель<input name="style" value="{{ suit['style'] or '' }}"></label>
+<label>Теги<input name="tags" value="{{ suit['tags'] or '' }}"></label>
+<label>Цена в рублях<input type="number" name="price" min="0" max="100000000" step="0.01" value="{{ suit['price'] if suit['price'] is not none else '' }}"></label>
+<label>Описание<textarea name="description" maxlength="5000" rows="6">{{ suit['description'] or '' }}</textarea></label>
+<button class="primary-button" type="submit">Сохранить изменения</button></form></section></div></main></body></html>

@@ -1,0 +1,19 @@
+{% extends 'member_base.html' %}
+{% block title %}Диалог — VITRINA{% endblock %}
+{% block page_title %}Диалог{% endblock %}
+{% block page_description %}{{ thread.requester_name if thread.author_id==viewer.id else thread.author_name }} · {{ thread.suit_title }}{% endblock %}
+{% block page_actions %}<a class="secondary-button" href="{{ url_for('profile.conversations') }}">Все сообщения</a>{% endblock %}
+{% block member_content %}
+<section class="chat-panel" aria-label="Переписка">
+  <p class="chat-context">Обсуждение: {% if thread.is_published %}<a href="{{ url_for('profile.suit_detail',suit_id=thread.suit_id) }}">{{ thread.suit_title }}</a>{% else %}{{ thread.suit_title }} (снято с публикации){% endif %}</p>
+  <div class="chat-history" aria-live="polite" data-live-chat data-thread-id="{{ thread.id }}" data-last-id="{{ messages[-1].id if messages else 0 }}">
+    {% for message in messages %}<article data-message-id="{{ message.id }}" class="chat-bubble {{ 'own' if message.sender_id==viewer.id else '' }}"><strong>{{ 'Вы' if message.sender_id==viewer.id else message.sender_name }}</strong><p>{{ message.body }}</p><time>{{ message.created_at }}</time></article>
+    {% else %}<p class="chat-empty">Сообщений пока нет. Напишите первое сообщение.</p>{% endfor %}
+    <div id="messages-end"></div>
+  </div>
+  <p class="chat-poll-note" data-chat-poll-status aria-live="polite">Проверка новых сообщений примерно каждые 2 секунды, пока вкладка открыта.</p>
+  {% if error %}<p class="error-message" role="alert">{{ error }}</p>{% endif %}
+  <form class="chat-compose" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="chat-message">Новое сообщение</label><textarea id="chat-message" name="message" maxlength="2000" rows="4" required placeholder="Напишите сообщение продавцу или покупателю…"></textarea><button class="primary-button" type="submit">Отправить сообщение</button></form>
+</section>
+<script src="{{ url_for('static', filename='live-chat.js', v='1') }}" defer></script>
+{% endblock %}

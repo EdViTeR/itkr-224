@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}{{ suit.title }} — VITRINA{% endblock %}
+{% block content %}
+<main class="atelier-page" id="main">
+  <nav class="detail-breadcrumb" aria-label="Навигация"><a href="{{ url_for('index') }}">Каталог</a> / <span>{{ suit.title }}</span></nav>
+  <div class="suit-detail-grid">
+    <div class="detail-gallery">
+      {% if suit.photos %}{% for photo in suit.photos %}<img src="{{ url_for('static',filename=photo) }}" alt="{{ suit.title }} — фото {{ loop.index }}" loading="{{ 'eager' if loop.first else 'lazy' }}">{% endfor %}
+      {% else %}<div class="detail-image-fallback">VITRINA.</div>{% endif %}
+    </div>
+    <section class="detail-info">
+      <p class="page-eyebrow">{{ suit.category or 'Другое' }} · {{ suit.brand or 'Частное объявление' }}</p>
+      <h1>{{ suit.title }}</h1>
+      <p class="detail-author">Продавец: <a href="{{ url_for('seller_profile', profile_id=suit.user_id) }}"><strong>{{ suit.author_name }}</strong></a></p>
+      {% if suit.price is not none %}<p class="detail-price">{{ '{:,.0f}'.format(suit.price).replace(',', ' ') }} ₽</p>{% endif %}
+      {% if suit.description %}<div class="detail-description"><h2>Описание</h2><p>{{ suit.description }}</p></div>{% endif %}
+      <h2>Характеристики</h2>
+      {% if suit.specification_items %}<dl class="detail-attributes">{% for key, value in suit.specification_items %}<div><dt>{{ key }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl>{% endif %}
+      <dl class="detail-attributes">
+        {% for label, value in [('Артикул / модель',suit.article_number),('Бренд',suit.brand),('Материал / комплектация',suit.fabric_composition),('Цвет',suit.color),('Состояние',suit.silhouette),('Дополнительно',suit.season),('Размер / параметры',suit.sizes),('Модель / тип',suit.style),('Теги',suit.tags)] %}
+        {% if value %}<div><dt>{{ label }}</dt><dd>{{ value }}</dd></div>{% endif %}
+        {% endfor %}
+      </dl>
+      {% if suit.get("tags") and "ДЕМО" in suit.get("tags") %}<p class="muted" style="font-size:12px">Демонстрационное объявление: фотография иллюстративная, состояние и комплектация указаны для примера.</p>{% endif %}
+      <div class="detail-actions">
+        {% if viewer and viewer['id']==suit.user_id %}<a class="primary-button" href="{{ url_for('edit_own_suit', suit_id=suit.id) }}">Редактировать объявление</a> <a class="secondary-button" href="{{ url_for('author_cabinet') }}">Мои объявления</a>
+        {% elif viewer %}
+          {% if conversation_id %}<a class="primary-button" href="{{ url_for('profile.conversation_detail',conversation_id=conversation_id) }}">Перейти к переписке</a>
+          {% else %}<form action="{{ url_for('profile.contact_suit_author',suit_id=suit.id) }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="primary-button" type="submit">Написать продавцу</button></form>{% endif %}
+        {% else %}<a class="primary-button" href="{{ url_for('login') }}">Войти, чтобы написать продавцу</a>{% endif %}
+        {{ heart(suit) }}
+      </div>
+    </section>
+  </div>
+</main>
+{% endblock %}

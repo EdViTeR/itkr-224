@@ -1,0 +1,10 @@
+{% extends 'member_base.html' %}
+{% block title %}Избранное — VITRINA{% endblock %}
+{% block body_attributes %}data-favorites-page="true"{% endblock %}
+{% block page_title %}Избранное{% endblock %}
+{% block page_description %}Объявления и подборки, к которым хочется вернуться.{% endblock %}
+{% block member_content %}
+{% if collections %}<section class="member-section" data-saved-section><div class="section-heading section-row"><h2>Подборки</h2><span class="muted" data-section-count>{{ collections|length }}</span></div><div class="work-grid member-grid">{% for item in collections %}{{ card(item) }}{% endfor %}</div></section>{% endif %}
+{% if suits %}<section class="member-section" data-saved-section><div class="section-heading section-row"><h2>Товары</h2><span class="muted" data-section-count>{{ suits|length }}</span></div><div class="work-grid member-grid">{% for item in suits %}{{ card(item) }}{% endfor %}</div></section>{% endif %}
+<div class="empty-state" id="favorites-empty" {% if suits or collections %}hidden{% endif %}><span class="empty-mark" aria-hidden="true">♡</span><h3>Сохраните то, что нравится</h3><p>Нажмите на сердечко в каталоге — товар или подборка появится здесь.</p><a class="primary-button" href="{{ url_for('index') }}">Открыть каталог</a></div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'member_base.html' %}
+{% block title %}Создать подборку — VITRINA{% endblock %}
+{% block page_title %}Новая подборка{% endblock %}
+{% block page_description %}Объедините свои объявления и опубликуйте их в каталоге.{% endblock %}
+{% block member_content %}
+{% if error %}<div class="error-message" role="alert">{{ error }}</div>{% endif %}
+{% if works %}<form class="collection-form settings-panel" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label for="collection-title">Название подборки</label><input id="collection-title" name="title" maxlength="150" value="{{ request.form.get('title','') }}" placeholder="Например, Техника для дома" required>
+<label for="collection-description">Описание <span class="muted">— необязательно</span></label><textarea id="collection-description" name="description" maxlength="5000" rows="3" placeholder="Что объединяет ваши товары?">{{ request.form.get('description','') }}</textarea>
+<fieldset><legend>Выберите объявления <span class="muted">· от 1 до 50</span></legend><div class="selection-grid">{% for item in works %}<label class="work-choice"><input type="checkbox" name="suit_ids" value="{{ item['id'] }}" {% if item['id']|string in request.form.getlist('suit_ids') %}checked{% endif %}>{% if item['photos'] %}<img src="{{ url_for('static',filename=item['photos'][0]) }}" alt="">{% endif %}<span>{{ item['title'] }}</span></label>{% endfor %}</div></fieldset>
+<button class="primary-button" type="submit">Опубликовать подборку</button></form>
+{% else %}<div class="empty-state"><span class="empty-mark" aria-hidden="true">▦</span><h3>Сначала добавьте объявление</h3><p>Подборка объединяет ваши опубликованные товары.</p><a class="primary-button" href="{{ url_for('add_suit') }}">Добавить объявление</a></div>{% endif %}
+{% endblock %}

@@ -1,0 +1,115 @@
+{% from 'components.html' import avatar, heart, card with context %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <link rel="manifest" href="{{ url_for('static',filename='manifest.webmanifest') }}">
+  <meta name="theme-color" content="#A7BDB0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="VITRINA">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='vitrina-192.png') }}">
+  <meta name="color-scheme" content="only light">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}VITRINA — доска объявлений{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v='palette-white-4') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='catalog.css', v='palette-white-4') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='profile.css', v='mobile-2fa-fix-1') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='atelier.css', v='2') }}">
+  <script src="{{ url_for('static', filename='profile.js') }}" defer></script>
+  {% if viewer %}<script src="{{ url_for('static', filename='unread.js', v='2') }}" defer></script>{% endif %}
+<meta name="color-scheme" content="only light">
+
+<style>
+  :root {
+    color-scheme: only light !important;
+    --bg: #FFFFFF !important;
+    --surface: #FFFFFF !important;
+    --input-bg: #FFFFFF !important;
+    --text: #243F3C !important;
+    --muted: #68847B !important;
+    --accent: #A7BDB0 !important;
+    --border: #A7BDB0 !important;
+  }
+
+  html,
+  body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #243F3C !important;
+    color-scheme: only light !important;
+  }
+
+  main,
+  .site-header,
+  .header,
+  .cabinet-header,
+  .site-footer,
+  .work-card,
+  .suit-card,
+  .settings-panel,
+  .cabinet-section,
+  .collection-invite,
+  .work-form,
+  .auth-form {
+    background-color: #FFFFFF !important;
+    color: #243F3C !important;
+  }
+
+  h1, h2, h3, h4, label {
+    color: #243F3C !important;
+  }
+
+  .muted,
+  .work-description,
+  .work-author,
+  .sidebar-note,
+  .catalog-hint,
+  .section-heading p {
+    color: #68847B !important;
+  }
+
+  input,
+  textarea,
+  select {
+    background-color: #FFFFFF !important;
+    color: #243F3C !important;
+    border-color: #A7BDB0 !important;
+  }
+
+  .hero {
+    background: #A7BDB0 !important;
+    color: #243F3C !important;
+  }
+
+  .hero h1,
+  .hero p {
+    color: #243F3C !important;
+  }
+</style>
+</head>
+<body {% block body_attributes %}{% endblock %}>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="site-header">
+  <a class="logo" href="{{ url_for('index') }}">VITRINA.</a>
+  <nav class="main-nav" aria-label="Навигация по каталогу">
+    <a href="{{ url_for('index') }}" {% if request.endpoint=='index' and category|default('suits')=='suits' %}class="active"{% endif %}>Товары</a>
+    <a href="{{ url_for('index',category='collections') }}" {% if request.endpoint=='index' and category|default('suits')=='collections' %}class="active"{% endif %}>Подборки</a>
+  </nav>
+  <div class="header-actions">
+    {% if session.get('role')=='admin' %}<a href="{{ url_for('admin_dashboard') }}" class="login-link">Админ-панель</a>
+    {% elif viewer %}<a href="{{ url_for('profile.conversations') }}" class="header-message-link" aria-label="Сообщения">✉ <span class="message-unread-badge" data-unread-badge {% if not unread_count %}hidden{% endif %}>{{ unread_count if unread_count else "" }}</span></a><a class="avatar-link" href="{{ url_for('author_cabinet') }}" aria-label="Открыть личный кабинет" title="Личный кабинет">{{ avatar(viewer) }}</a>
+    {% else %}<a href="{{ url_for('login') }}" class="login-link">Войти</a><a href="{{ url_for('register') }}" class="register-link">Регистрация</a>{% endif %}
+  </div>
+</header>
+{% block content %}{% endblock %}
+<footer class="site-footer atelier-footer" aria-label="Информация о проекте">
+  <div class="footer-grid">
+    <div><a class="footer-brand" href="{{ url_for('index') }}">VITRINA.</a><p>Онлайн-площадка объявлений с товарами от пользователей: одежда, электроника, вещи для дома и не только.</p></div>
+    <div><h2>Навигация</h2><a href="{{ url_for('index') }}">Товары</a><a href="{{ url_for('index', category='collections') }}">Подборки</a>{% if viewer %}<a href="{{ url_for('profile.conversations') }}">Сообщения <span class="message-unread-badge" data-unread-badge {% if not unread_count %}hidden{% endif %}>{{ unread_count if unread_count else "" }}</span></a>{% endif %}</div>
+    <div><h2>Проект</h2><p>Разработка: Артём, Маир</p><a href="{{ url_for('profile.feedback') }}">Обратная связь</a></div>
+  </div>
+  <div class="footer-bottom"><span>© {{ current_year }} VITRINA. Все права защищены.</span></div>
+</footer>
+<div class="action-toast" role="status" aria-live="polite" id="action-status" hidden></div>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register("{{ url_for('service_worker') }}").catch(()=>{});</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends 'member_base.html' %}
+{% block title %}Сообщения — VITRINA{% endblock %}
+{% block page_title %}Сообщения{% endblock %}
+{% block page_description %}Переписка с продавцами и покупателями{% endblock %}
+{% block member_content %}
+<div class="message-list" data-live-inbox>
+{% for thread in threads %}
+<a class="message-thread" href="{{ url_for('profile.conversation_detail',conversation_id=thread.id) }}">
+  <div><strong>{{ thread.requester_name if thread.author_id==viewer.id else thread.author_name }}</strong><span>{{ thread.suit_title }}</span>{% if thread.unread_messages %}<span class="message-unread-badge">{{ thread.unread_messages }}</span>{% endif %}</div>
+  <p>{{ thread.last_message or 'Начните разговор о товаре' }}</p>
+  <small>{{ thread.last_activity or thread.created_at }}</small>
+</a>
+{% endfor %}</div>
+<div class="empty-state" data-inbox-empty {% if threads %}hidden{% endif %}><h2>Пока нет диалогов</h2><p>Откройте интересный товар и нажмите «Написать продавцу».</p><a class="primary-button" href="{{ url_for('index') }}">Перейти в каталог</a></div>
+<p class="chat-poll-note">Список диалогов обновляется примерно каждые 3 секунды, пока вкладка открыта.</p>
+<script src="{{ url_for('static', filename='inbox-live.js', v='1') }}" defer></script>
+{% endblock %}

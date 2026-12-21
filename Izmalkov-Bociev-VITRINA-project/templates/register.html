@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Регистрация</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="logo">
+        <span class="logo-icon">A</span>
+        <span>Личный кабинет</span>
+    </div>
+
+    <a href="/" class="back-link">
+        Вернуться на главную
+    </a>
+
+</header>
+
+
+<main class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-title">
+
+            <span class="section-label">
+                НОВЫЙ АККАУНТ
+            </span>
+
+            <h1>
+                Создание аккаунта
+            </h1>
+
+            <p>
+                Зарегистрируйтесь и выберите
+                способ подтверждения личности.
+            </p>
+
+        </div>
+
+
+        <form class="auth-form"
+              method="POST"
+              action="/register">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+
+            <label>
+                Имя
+
+                <input
+                    type="text"
+                    name="name"
+                    value="{{ values.get('name', '') }}"
+                    placeholder="Введите ваше имя"
+                    minlength="2"
+                    maxlength="50"
+                    pattern="[А-Яа-яЁёA-Za-z\s-]{2,50}"
+                    title="Введите имя от 2 до 50 букв"
+                    required
+                >   
+            </label>
+
+
+            <label>
+                Email
+
+                <input
+                    type="email"
+                    name="email"
+                    value="{{ values.get('email', '') }}"
+                    placeholder="example@mail.ru"
+                    maxlength="100"
+                    required
+                >
+            </label>
+
+
+            <label>
+                Номер телефона (контактные данные, без SMS)
+
+                <input
+                    type="tel"
+                    name="phone"
+                    value="{{ values.get('phone', '') }}"
+                    placeholder="+79990000000"
+                    pattern="(\+7|8)[0-9]{10}"
+                    title="Введите номер в формате +79990000000 или 89990000000"
+                    required
+                >
+            </label>
+
+
+            <label>
+                Пароль
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Минимум 8 символов"
+                    minlength="8"
+                    maxlength="100"
+                    required
+                >
+            </label>
+
+
+            <div class="form-section">
+
+                <span>
+                    Способ регистрации и защиты аккаунта
+                </span>
+
+                <label class="method-option"><input type="radio" name="verification_method" value="totp" {% if values.get('verification_method', 'totp') == 'totp' %}checked{% endif %}><div><strong>Google Authenticator / приложение кодов</strong><small>Без SMTP и Telegram. Email не будет подтверждён, для каждого входа потребуется код с телефона.</small></div></label>
+                <label class="method-option">
+
+                    <input
+                        type="radio"
+                        name="verification_method"
+                        value="telegram"
+                        {% if values.get('verification_method', 'totp') == 'telegram' %}checked{% endif %}
+                    >
+
+                    <div>
+                        <strong>Telegram</strong>
+
+                        <small>
+                            Дополнительный способ (нужен запущенный бот)
+                        </small>
+                    </div>
+
+                </label>
+
+
+                <p class="form-footer">Для подтверждения аккаунта доступны только Telegram-бот и Google Authenticator. Email остаётся логином, но письма с кодами регистрации не отправляются.</p>
+            </div>
+
+
+            <button
+                type="submit"
+                class="primary-button full-width">
+
+                Создать аккаунт
+
+            </button>
+
+
+            <p class="form-footer">
+
+                Уже есть аккаунт?
+
+                <a href="/login">
+                    Войти
+                </a>
+
+            </p>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

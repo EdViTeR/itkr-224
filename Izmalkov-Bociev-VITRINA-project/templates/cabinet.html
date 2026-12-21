@@ -1,0 +1,46 @@
+{% extends "member_base.html" %}
+{% block title %}Настройки — VITRINA{% endblock %}
+{% block page_title %}Настройки{% endblock %}
+{% block page_description %}Ваш профиль, личные данные и безопасность.{% endblock %}
+{% block member_content %}
+<section class="settings-panel avatar-settings">
+  <div class="section-heading"><h2>Фото профиля</h2><p>Аватарка будет видна в правом верхнем углу сайта.</p></div>
+  <div class="avatar-editor">
+    {{ avatar(viewer, 'avatar-large') }}
+    <form method="post" action="{{ url_for('profile.upload_avatar') }}" enctype="multipart/form-data" class="avatar-upload">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="avatar-file">Выберите фотографию</label>
+      <input id="avatar-file" type="file" name="avatar" accept="image/jpeg,image/png,image/webp" required aria-describedby="avatar-help">
+      <p id="avatar-help" class="muted">JPG, PNG или WEBP, до 5 МБ. Фото будет обрезано по центру.</p>
+      <button class="primary-button" type="submit">Сохранить фото</button>
+    </form>
+  </div>
+  {% if viewer['avatar_path'] %}<form method="post" action="{{ url_for('profile.remove_avatar') }}" class="avatar-remove">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-button" type="submit">Удалить фото</button>
+  </form>{% endif %}
+</section>
+<section class="cabinet-section"><div class="section-heading"><h2>Личные данные</h2><p>Информация вашего аккаунта</p></div><div class="profile-info">
+<div class="profile-row"><span>Имя</span><strong>{{ user['name'] }}</strong></div><div class="profile-row"><span>Email</span><strong>{{ user['email'] }}</strong> {% if not user['email_verified'] %}<small>(адрес не подтверждён)</small>{% endif %}</div><div class="profile-row"><span>Телефон</span><strong>{{ user['phone'] }}</strong></div><div class="profile-row"><span>Статус аккаунта</span><strong class="status-verified">Подтверждён</strong></div></div></section>
+<section class="cabinet-section"><div class="section-heading"><h2>Изменить данные</h2><p>Изменение имени и номера телефона</p></div><form method="POST" action="{{ url_for('update_profile') }}" class="cabinet-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Имя<input type="text" name="name" value="{{ user['name'] }}" minlength="2" maxlength="50" required></label><label>Телефон<input type="tel" name="phone" value="{{ user['phone'] }}" required></label><button type="submit" class="primary-button">Сохранить изменения</button></form></section>
+<section class="cabinet-section"><div class="section-heading"><h2>Безопасность</h2><p>Изменение пароля аккаунта</p></div><form method="POST" action="{{ url_for('change_password') }}" class="cabinet-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Текущий пароль<input type="password" name="current_password" autocomplete="current-password" required></label><label>Новый пароль<input type="password" name="new_password" minlength="8" autocomplete="new-password" required></label><label>Повторите новый пароль<input type="password" name="confirm_password" minlength="8" autocomplete="new-password" required></label><button type="submit" class="primary-button">Изменить пароль</button></form></section>
+<section class="cabinet-section"><div class="section-heading"><h2>Двухфакторная аутентификация</h2><p>При включении после пароля потребуется одноразовый код.</p></div>
+<form method="POST" action="{{ url_for('update_two_factor') }}" class="cabinet-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label class="method-option"><input type="checkbox" name="two_factor_enabled" value="1" {% if user['two_factor_enabled'] %}checked{% endif %}><span><strong>Включить двухфакторную аутентификацию</strong></span></label>
+<p><a href="{{ url_for('setup_totp') }}" class="secondary-button">Настроить Google Authenticator</a></p><label class="method-option"><input type="checkbox" name="methods" value="totp" {% if 'totp' in enabled_methods %}checked{% endif %}><span><strong>Приложение-аутентификатор</strong><small>Автономные коды без SMTP и Telegram</small></span></label>
+<label class="method-option"><input type="checkbox" name="methods" value="telegram" {% if 'telegram' in enabled_methods %}checked{% endif %}><span><strong>Telegram</strong><small>Требуется привязанный Telegram-аккаунт</small></span></label>
+
+<fieldset class="preferred-method-group">
+  <legend>Предпочтительный способ</legend>
+  <div class="preferred-method-grid">
+    <label class="preferred-method-option">
+      <input type="radio" name="two_factor_method" value="totp" {% if user['verification_method'] == 'totp' %}checked{% endif %}>
+      <span>Приложение-аутентификатор</span>
+    </label>
+    <label class="preferred-method-option">
+      <input type="radio" name="two_factor_method" value="telegram" {% if user['verification_method'] == 'telegram' %}checked{% endif %}>
+      <span>Telegram</span>
+    </label>
+  </div>
+</fieldset>
+<p class="form-footer">Выберите способ получения одноразовых кодов при входе.</p><button type="submit" class="primary-button">Сохранить настройки безопасности</button></form></section>
+
+{% endblock %}

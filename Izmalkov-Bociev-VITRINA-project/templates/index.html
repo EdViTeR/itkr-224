@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}VITRINA — товары и подборки{% endblock %}
+{% block content %}
+<main id="main">
+  <section class="hero"><div class="eyebrow">Онлайн-маркет</div><h1>Покупайте и продавайте проще</h1><p class="hero-description">Одежда, электроника и вещи для дома.<br>Просматривайте объявления пользователей и сохраняйте понравившиеся товары.</p>
+    <form class="search-box" method="get" action="{{ url_for('index') }}"><input type="hidden" name="category" value="{{ category }}"><input type="hidden" name="item_category" value="{{ item_category }}"><input type="search" name="q" value="{{ query }}" placeholder="Поиск по товарам и подборкам…" aria-label="Поиск по каталогу" maxlength="200"><button type="submit">Найти</button></form>
+  </section>
+  <section class="catalog" id="catalog">
+    <div class="catalog-heading"><div><h2>{{ 'Подборки' if category=='collections' else 'Все объявления' }}</h2><p>Товары и подборки от пользователей сообщества</p></div><span class="catalog-hint">Нажмите на карточку, чтобы открыть объявление · ♡ — сохранить</span></div>
+    <nav class="catalog-tabs" aria-label="Разделы каталога"><a class="catalog-tab {{ 'active' if category=='suits' else '' }}" href="{{ url_for('index', category='suits',q=query) }}#catalog">Товары</a><a class="catalog-tab {{ 'active' if category=='collections' else '' }}" href="{{ url_for('index', category='collections',q=query) }}#catalog">Подборки</a></nav>
+    {% if category != 'collections' %}
+    <nav class="market-categories" aria-label="Категории товаров">
+      {% for label in ['Все категории','Одежда и обувь','Электроника','Для дома','Транспорт','Другое'] %}
+        {% set key = '' if label == 'Все категории' else label %}
+        <a class="market-category {{ 'active' if item_category == key else '' }}" href="{{ url_for('index', category='suits', item_category=key, q=query) }}#catalog">{{ label }}</a>
+      {% endfor %}
+    </nav>
+    {% endif %}
+    {% set ns=namespace(found=0) %}<div class="work-grid">
+    {% for item in (collections if category=='collections' else suits) %}
+      {% set text=(item['title'] ~ ' ' ~ (item.get('description') or '') ~ ' ' ~ (item.get('brand') or '') ~ ' ' ~ (item.get('author_name') or '') ~ ' ' ~ (item.get('tags') or '') ~ ' ' ~ (item.get('color') or '') ~ ' ' ~ (item.get('style') or '') ~ ' ' ~ (item.get('article_number') or '') ~ ' ' ~ (item.get('category') or ''))|lower %}
+      {% if (category == 'collections' or not item_category or item.get('category') == item_category) and (not query or query|lower in text) %}{{ card(item) }}{% set ns.found=ns.found+1 %}{% endif %}
+    {% endfor %}</div>
+    {% if ns.found==0 %}<div class="empty-state"><span class="empty-mark" aria-hidden="true">{{ '⌕' if query else '▦' }}</span><h3>{{ 'Ничего не найдено' if query else 'Здесь скоро появятся новые объявления' }}</h3><p>{{ 'Попробуйте другой запрос или категорию.' if query else 'Опубликуйте свой первый товар или создайте тематическую подборку.' }}</p>{% if query %}<a class="secondary-button" href="{{ url_for('index',category=category) }}">Сбросить поиск</a>{% else %}<a class="primary-button" href="{{ url_for('author_cabinet') if viewer else url_for('register') }}">{{ 'Мои объявления' if viewer else 'Создать аккаунт' }}</a>{% endif %}</div>{% endif %}
+  </section>
+</main>
+{% endblock %}

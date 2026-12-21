@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Вход администратора</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<header class="header"><a href="/login" class="back-link">Назад ко входу</a></header>
+<main class="auth-page"><div class="auth-container"><div class="auth-title"><span class="section-label">ПАНЕЛЬ УПРАВЛЕНИЯ</span><h1>Вход администратора</h1><p>Введите данные администратора</p></div>
+<form class="auth-form" method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% if error %}<div class="error-message">{{ error }}</div>{% endif %}
+<label>Email администратора<input type="email" name="email" placeholder="Введите email" autocomplete="username" required></label>
+<label>Пароль<input type="password" name="password" placeholder="Введите пароль" autocomplete="current-password" required></label>
+<button type="submit" class="primary-button full-width">Войти как администратор</button>
+<div class="form-footer"><a href="{{ url_for('login') }}">Вернуться к обычному входу</a></div>
+</form></div></main></body></html>

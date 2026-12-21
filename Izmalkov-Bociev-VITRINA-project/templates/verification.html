@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Подтверждение регистрации</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="auth-page"><div class="verification-card">
+  <div class="telegram-big">✉</div><span class="section-label">ПОДТВЕРЖДЕНИЕ</span>
+  <h1>Подтвердите регистрацию</h1>
+  {% if user['verification_method'] == 'telegram' %}
+    <p>Откройте Telegram-бота по кнопке ниже и нажмите «Запустить». Бот отправит шестизначный код.</p>
+    <a href="https://t.me/{{ telegram_bot_username }}?start={{ user['verification_token'] }}" target="_blank" rel="noopener noreferrer" class="primary-button full-width telegram-button">Получить код в Telegram</a>
+  {% elif user['verification_method'] == 'totp' %}
+    <p>Откройте Google Authenticator, Microsoft Authenticator или другое TOTP-приложение. Отсканируйте QR-код либо введите ключ вручную.</p>
+    <img src="{{ totp_qr }}" alt="QR-код для подключения приложения" style="max-width:220px;width:100%;display:block;margin:18px auto">
+    <p>Ключ: <code style="overflow-wrap:anywhere">{{ totp_secret }}</code></p>
+    <p><strong>Внимание:</strong> этот способ подтверждает приложение на телефоне, но не владение указанной почтой. Восстановление пароля через неподтверждённую почту недоступно.</p>
+  {% else %}
+    <p>Этот способ подтверждения регистрации больше не поддерживается. Отмените регистрацию и выберите Telegram или приложение кодов.</p>
+  {% endif %}
+  {% if error %}<div class="error-message">{{ error }}</div>{% endif %}
+  {% if message %}<div class="success-message">{{ message }}</div>{% endif %}
+  <form method="POST" action="{{ url_for('confirm_verification') }}" class="auth-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>Код подтверждения<input type="text" name="code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="Введите 6 цифр" autocomplete="one-time-code" required></label>
+    <button type="submit" class="primary-button full-width">Подтвердить</button>
+  </form>
+  {% if user['verification_method'] != 'totp' %}<form method="POST" action="{{ url_for('resend_verification') }}" class="auth-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="secondary-button full-width">Отправить код повторно</button>
+  </form>{% endif %}
+  <p class="form-footer">{% if user['verification_method'] == 'totp' %}Код в приложении меняется каждые 30 секунд.{% else %}Код действует 10 минут.{% endif %} После 5 неверных попыток будет временная блокировка.</p>
+  <form method="POST" action="{{ url_for('cancel_registration') }}" class="auth-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button type="submit" class="secondary-button full-width">Отменить и начать новую регистрацию</button>
+    <button type="submit" name="destination" value="login" class="secondary-button full-width">Войти в другой аккаунт</button>
+  </form>
+  <p class="form-footer">Пока регистрация не подтверждена, email и телефон можно использовать заново. Новая попытка заменит старый код. Имя не является уникальным логином.</p>
+  <a href="/" class="back-link">На главную</a>
+</div></main>
+</body></html>

@@ -1,0 +1,96 @@
+{% extends "member_base.html" %}
+{% block title %}Добавить объявление — VITRINA{% endblock %}
+{% block page_title %}Новое объявление{% endblock %}
+{% block page_description %}Добавьте товар в каталог и сделайте его доступным для покупателей.{% endblock %}
+{% block member_content %}
+{% if error %}<div class="error-message" role="alert">{{ error }}</div>{% endif %}
+    <form class="work-form" method="POST" action="{{ url_for('add_suit') }}" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <div class="field full">
+            <label for="title">Название товара *</label>
+            <input id="title" name="title" maxlength="150" required>
+        </div>
+
+        <div class="field">
+            <label for="category">Категория *</label>
+            <select id="category" name="category" required>
+              {% for option in ['Одежда и обувь','Электроника','Для дома','Транспорт','Другое'] %}
+              <option value="{{ option }}">{{ option }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="field">
+            <label for="article_number">Артикул / модель</label>
+            <input id="article_number" name="article_number" maxlength="100">
+        </div>
+
+        <div class="field">
+            <label for="brand">Бренд</label>
+            <input id="brand" name="brand" maxlength="100">
+        </div>
+
+        <div class="field">
+            <label for="color">Цвет</label>
+            <input id="color" name="color" maxlength="100">
+        </div>
+
+        <div class="field">
+            <label for="fabric_composition">Состояние / особенности</label>
+            <input id="fabric_composition" name="fabric_composition" maxlength="300">
+        </div>
+
+        <div class="field">
+            <label for="silhouette">Категория</label>
+            <input id="silhouette" name="silhouette" maxlength="100">
+        </div>
+
+        <div class="field">
+            <label for="season">Локация / сезон</label>
+            <input id="season" name="season" maxlength="100">
+        </div>
+
+        <div class="field">
+            <label for="sizes">Размер / параметры</label>
+            <input id="sizes" name="sizes" maxlength="200" placeholder="Например: 43, 128 ГБ, 15.6 дюйма">
+        </div>
+
+        <div class="field">
+            <label for="style">Модель / тип / тип</label>
+            <input id="style" name="style" maxlength="100">
+        </div>
+
+        <div class="field">
+            <label for="tags">Теги</label>
+            <input id="tags" name="tags" maxlength="300" placeholder="Например: одежда, электроника, для дома">
+        </div>
+
+        <div class="field full">
+            <label for="price">Цена</label>
+            <input id="price" name="price" type="number" min="0" max="100000000" step="0.01">
+        </div>
+
+        <div class="field full">
+            <label for="photos">Фотографии товара (до 5 файлов)</label>
+            <input
+                id="photos"
+                name="photos"
+                type="file"
+                accept=".jpg,.jpeg,.png,.webp"
+                multiple
+            >
+            <p class="description">
+                Поддерживаются JPG, PNG и WEBP.
+            </p>
+        </div>
+
+        <div class="field full">
+            <label for="description">Описание</label>
+            <textarea id="description" name="description" maxlength="5000"></textarea>
+        </div>
+
+        <div class="field full"><label for="specifications">Подробные характеристики</label><textarea id="specifications" name="specifications" maxlength="3000" rows="7" placeholder="Экран: 6,9 дюйма OLED\nПроцессор: A19 Pro\nПамять: 256 ГБ"></textarea><p class="description">По одной строке на характеристику: название, двоеточие, значение. Указывайте только проверенные сведения о своей модели.</p></div>
+        <div class="field full">
+            <button type="submit">Опубликовать объявление</button>
+        </div>
+    </form>
+{% endblock %}

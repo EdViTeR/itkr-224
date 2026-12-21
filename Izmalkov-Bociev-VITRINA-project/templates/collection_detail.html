@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}{{ collection['title'] }} — VITRINA{% endblock %}
+{% block content %}<main id="main" class="collection-detail">
+<a class="back-link" href="{{ url_for('index',category='collections') }}">← Каталог подборок</a>
+<div class="detail-heading"><div><p class="page-eyebrow">Подборка продавца · {{ collection['author_name'] }}</p><h1>{{ collection['title'] }}</h1>{% if collection['description'] %}<p class="muted collection-description">{{ collection['description'] }}</p>{% endif %}</div><div class="detail-heart">{{ heart(collection) }}<span class="muted">В избранное</span></div></div>
+<div class="work-grid">{% for item in suits %}{{ card(item) }}{% endfor %}</div>
+{% if not suits %}<div class="empty-state"><h2>В подборке пока нет доступных товаров</h2><a href="{{ url_for('index') }}">Открыть каталог</a></div>{% endif %}
+</main>{% endblock %}

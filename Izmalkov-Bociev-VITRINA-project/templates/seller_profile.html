@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}{{ seller.name }} — продавец VITRINA{% endblock %}
+{% block content %}
+<main class="collection-detail" id="main">
+  <a class="back-link" href="{{ url_for('index') }}">← Все объявления</a>
+  <section class="seller-profile-header">
+    {{ avatar(seller, 'avatar-large') }}
+    <div><p class="page-eyebrow">Профиль продавца</p><h1>{{ seller.name }}</h1>
+      <p class="muted">Объявлений: {{ goods|length }} · На площадке с {{ seller.created_at[:10] }}</p></div>
+  </section>
+  <div class="section-heading section-row"><h2>Объявления пользователя</h2></div>
+  {% if goods %}<div class="work-grid">{% for item in goods %}{{ card(item) }}{% endfor %}</div>
+  {% else %}<div class="empty-state"><h3>Пока нет опубликованных объявлений</h3></div>{% endif %}
+</main>
+{% endblock %}

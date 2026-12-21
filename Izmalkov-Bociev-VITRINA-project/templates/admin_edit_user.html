@@ -1,0 +1,100 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование пользователя</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <a href="{{ url_for('admin_dashboard') }}" class="back-link">Назад к списку</a>
+</header>
+
+<main class="auth-page">
+    <div class="auth-container">
+
+        <div class="auth-title">
+            <span class="section-label">ПАНЕЛЬ УПРАВЛЕНИЯ</span>
+            <h1>Редактирование аккаунта</h1>
+            <p>ID пользователя: {{ user['id'] }}</p>
+        </div>
+
+        <form class="auth-form admin-form" method="POST">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            {% if error %}
+                <div class="error-message">{{ error }}</div>
+            {% endif %}
+
+            <label>
+                Имя
+                <input
+                    type="text"
+                    name="name"
+                    value="{{ user['name'] }}"
+                    minlength="2"
+                    maxlength="50"
+                    required
+                >
+            </label>
+
+            <label>
+                Email
+                <input
+                    type="email"
+                    name="email"
+                    value="{{ user['email'] }}"
+                    required
+                >
+            </label>
+
+            <label>
+                Телефон
+                <input
+                    type="tel"
+                    name="phone"
+                    value="{{ user['phone'] }}"
+                    required
+                >
+            </label>
+
+            <label>
+                Новый пароль
+                <input
+                    type="password"
+                    name="new_password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    placeholder="Оставьте пустым, чтобы не менять"
+                >
+            </label>
+
+            <label>
+                Повторите новый пароль
+                <input
+                    type="password"
+                    name="confirm_password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    placeholder="Повторите новый пароль"
+                >
+            </label>
+
+            <button type="submit" class="primary-button full-width">
+                Сохранить изменения
+            </button>
+
+            <a class="secondary-button full-width" href="{{ url_for('admin_dashboard') }}">
+                Отмена
+            </a>
+        </form>
+
+    </div>
+</main>
+
+</body>
+</html>
+```

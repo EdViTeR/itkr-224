@@ -1,0 +1,45 @@
+{% macro avatar(person, extra='') -%}
+<span class="profile-avatar {{ extra }}">
+  {% if person and person['avatar_path'] %}<img src="{{ url_for('static', filename=person['avatar_path']) }}" alt="Фото профиля {{ person['name'] }}">
+  {% else %}<span aria-hidden="true">{% if person %}{{ person['name'].split()[0][0]|upper }}{% if person['name'].split()|length > 1 %}{{ person['name'].split()[-1][0]|upper }}{% endif %}{% else %}A{% endif %}</span>{% endif %}
+</span>
+{%- endmacro %}
+
+{% macro heart(item) -%}
+{% set saved = item.get('is_favorite', false) %}
+{% if viewer %}
+<form method="post" action="{{ url_for('profile.set_favorite', kind=item['kind'], item_id=item['id']) }}" class="favorite-form" data-favorite-form>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="saved" value="{{ '0' if saved else '1' }}">
+  <input type="hidden" name="next" value="{{ request.full_path }}">
+  <button type="submit" class="favorite-toggle {{ 'is-saved' if saved else '' }}" aria-pressed="{{ 'true' if saved else 'false' }}" aria-label="{{ 'Убрать из избранного' if saved else 'Добавить в избранное' }}: {{ item['title'] }}" title="{{ 'Убрать из избранного' if saved else 'Добавить в избранное' }}" data-item-title="{{ item['title'] }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+  </button>
+</form>
+{% else %}
+<a class="favorite-toggle" href="{{ url_for('login') }}" aria-label="Войдите, чтобы добавить в избранное: {{ item['title'] }}" title="Войдите, чтобы сохранить">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+</a>
+{% endif %}
+{%- endmacro %}
+
+{% macro card(item) -%}
+<article class="work-card" data-card>
+  <div class="work-image">
+    <a class="work-image-link" href="{{ url_for('profile.collection_detail', collection_id=item['id']) if item['kind']=='collections' else url_for('profile.suit_detail', suit_id=item['id']) }}" aria-label="Подробнее: {{ item['title'] }}"></a>
+    {% if item.get('photos') %}<img src="{{ url_for('static', filename=item['photos'][0]) }}" alt="{{ item['title'] }}" loading="lazy">
+    {% else %}<div class="work-placeholder"><span>VITRINA.</span><small>{{ 'Подборка' if item['kind']=='collections' else 'Объявление' }}</small></div>{% endif %}
+    {% if item['kind']=='collections' %}<span class="collection-label">Подборка · {{ item.get('item_count', 0) }}</span>{% endif %}
+    {{ heart(item) }}
+  </div>
+  <div class="work-body">
+    <p class="work-eyebrow">{{ 'Подборка продавца' if item['kind']=='collections' else (item.get('category') or 'Другое') }}</p>
+    <h3>{% if item['kind']=='collections' %}<a href="{{ url_for('profile.collection_detail', collection_id=item['id']) }}">{{ item['title'] }}</a>{% else %}<a href="{{ url_for('profile.suit_detail', suit_id=item['id']) }}">{{ item['title'] }}</a>{% endif %}</h3>
+    {% if item.get('description') %}<p class="work-description">{{ item['description'] }}</p>{% endif %}
+    <div class="work-meta">
+      <span>{% if item['kind']=='collections' %}<a href="{{ url_for('profile.collection_detail', collection_id=item['id']) }}">Смотреть подборку →</a>{% elif item.get('price') is not none %}{{ "{:,.0f}".format(item['price']).replace(',', ' ') }} ₽{% else %}Без указания цены{% endif %}</span>
+      <span class="work-author">{% if item.get('user_id') %}<a href="{{ url_for('seller_profile', profile_id=item['user_id']) }}">{{ item.get('author_name') or 'Продавец' }}</a>{% else %}{{ item.get('author_name') or 'Продавец' }}{% endif %}</span>
+    </div>
+  </div>
+</article>
+{%- endmacro %}

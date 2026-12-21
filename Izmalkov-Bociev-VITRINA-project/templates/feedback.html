@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Обратная связь — VITRINA{% endblock %}
+{% block content %}
+<main class="atelier-page feedback-page" id="main">
+<p class="page-eyebrow">VITRINA. / Контакты</p><h1>Обратная связь</h1><p>Есть вопрос, предложение или замечание по работе платформы? Напишите команде проекта.</p>
+{% with messages=get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<p class="{{ 'error-message' if category=='error' else 'success-message' }}" role="status">{{ message }}</p>{% endfor %}{% endwith %}
+{% if error %}<p class="error-message" role="alert">{{ error }}</p>{% endif %}
+<form class="feedback-form" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label for="contact">Контакт для ответа (email или Telegram)</label><input id="contact" name="contact" required maxlength="200" value="{{ request.form.get('contact','') }}" placeholder="Email или @username"><label for="message">Сообщение</label><textarea id="message" name="message" required minlength="10" maxlength="3000" rows="7" placeholder="Расскажите, чем мы можем помочь">{{ request.form.get('message','') }}</textarea><button class="primary-button" type="submit">Отправить обращение</button></form>
+<p class="feedback-note">Обращения сохраняются в базе проекта. Автоматическая отправка на почту пока не подключена.</p>
+</main>
+{% endblock %}

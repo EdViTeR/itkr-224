@@ -1,0 +1,13 @@
+{% extends 'member_base.html' %}
+{% block title %}Мои объявления — VITRINA{% endblock %}
+{% block page_title %}Мои объявления{% endblock %}
+{% block page_description %}Ваши объявления и подборки — всё в одном месте.{% endblock %}
+{% block page_actions %}<a class="secondary-button" href="{{ url_for('profile.create_collection') }}">Создать подборку</a><a class="primary-button" href="{{ url_for('add_suit') }}">+ Добавить объявление</a>{% endblock %}
+{% block member_content %}
+<section class="member-section"><div class="section-heading section-row"><h2>Мои объявления</h2><span class="muted">{{ suits|length }}</span></div>
+{% if suits %}<div class="work-grid member-grid">{% for suit in suits %}{% set item=dict(suit,kind='suits') %}{{ card(item) }}<p class="owner-edit-row"><a class="secondary-button" href="{{ url_for('edit_own_suit', suit_id=suit['id']) }}">Редактировать объявление</a></p>{% endfor %}</div>
+{% else %}<div class="empty-state"><span class="empty-mark" aria-hidden="true">+</span><h3>Ваше первое объявление</h3><p>Загрузите фотографии товара и добавьте описание.</p><a class="primary-button" href="{{ url_for('add_suit') }}">Добавить объявление</a></div>{% endif %}</section>
+<section class="member-section"><div class="section-heading section-row"><h2>Мои подборки</h2><span class="muted">{{ my_collections|length }}</span></div>
+{% if my_collections %}<div class="work-grid member-grid">{% for item in my_collections %}{{ card(item) }}{% endfor %}</div>
+{% else %}<div class="collection-invite"><div><h3>Соберите товары в тематическую подборку</h3><p class="muted">Создайте подборку из своих объявлений. Другие пользователи смогут сохранить её.</p></div><a class="secondary-button" href="{{ url_for('profile.create_collection') }}">Создать подборку</a></div>{% endif %}</section>
+{% endblock %}
