@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Контакты — paperly</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="index.html" aria-label="Paperly — главная">
+            <img class="logo" src="images/paperly.svg" alt="paperly">
+        </a>
+
+        <nav class="main-nav">
+            <a href="catalog.html">Каталог товаров</a>
+            <a href="cart.html">Корзина</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+            <a class="header-btn" href="login.html">Войти</a>
+            <a class="header-btn secondary" href="register.html">
+                Зарегистрироваться
+            </a>
+        </div>
+    </header>
+
+
+    <main class="contacts-page">
+
+        <section class="contacts-intro">
+            <h1 class="page-heading">Свяжитесь с нами</h1>
+
+            <p class="page-lead">
+                Остались вопросы? Напишите нам, и мы постараемся помочь!
+            </p>
+        </section>
+
+
+        <section class="contact-form-wrapper">
+            <form
+                class="form-card contact-form"
+                onsubmit="event.preventDefault(); alert('Спасибо! Ваше сообщение отправлено.'); this.reset();"
+            >
+                <h2>Напишите нам</h2>
+                <label for="contact-name">Ваше имя</label>
+                <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Как к вам обращаться"
+                >
+                <label for="contact-email">Электронная почта</label>
+                <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="name@example.com"
+                >
+                <label for="contact-message">Ваше сообщение</label>
+                <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    placeholder="Напишите ваш вопрос..."
+                ></textarea>
+                <button class="submit-btn" type="submit">
+                    Отправить сообщение
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+    <footer class="site-footer">
+        <div class="footer-info">
+            <span>
+                Часы работы:<br>
+                будни, 10:00–18:00
+            </span>
+            <span>
+                Адрес:<br>
+                Большой Каретный переулок, д. 4
+            </span>
+        </div>
+        <div class="footer-copy">
+            © 2026 paperly<br>
+            все права защищены
+        </div>
+        <div class="socials">
+            <a href="#" aria-label="ВКонтакте">
+                <img src="images/vk.svg" alt="">
+            </a>
+            <a href="#" aria-label="Telegram">
+                <img src="images/telegram.svg" alt="">
+            </a>
+        </div>
+
+    </footer>
+
+</body>
+</html>

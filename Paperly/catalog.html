@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — paperly</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a href="index.html" aria-label="Paperly — главная">
+            <img class="logo" src="images/paperly.svg" alt="paperly">
+        </a>
+        <nav class="main-nav">
+            <a href="catalog.html">Каталог товаров</a>
+            <a href="cart.html">Корзина</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+        <div class="header-actions">
+            <a class="header-btn" href="login.html">Войти</a>
+            <a class="header-btn secondary" href="register.html">
+                Зарегистрироваться
+            </a>
+        </div>
+    </header>
+    <main class="page-main">
+        <h1 class="page-heading">Каталог товаров</h1>
+        <p class="page-lead">
+            Все необходимое для учебы, работы и творчества.
+            Выбирайте товары, которые вдохновляют на новые идеи.
+        </p>
+        <div class="catalog-grid">
+            <article class="product-card">
+                <div class="product-visual">
+                    <img src="images/notebook.png" alt="Блокнот в мягкой обложке">
+                </div>
+                <div class="product-info">
+                    <h3>Блокнот в мягкой обложке</h3>
+                    <p>Лаконичный блокнот для важных мыслей</p>
+                    <div class="product-bottom">
+                        <span class="price">590 ₽</span>
+                        <button
+                            class="small-btn"
+                            data-add
+                            data-id="notebook"
+                            data-name="Блокнот в мягкой обложке"
+                            data-price="590"
+                            type="button">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-visual">
+                    <img src="images/pen.png" alt="Ручка с тонким стержнем">
+                </div>
+                <div class="product-info">
+                    <h3>Ручка с тонким стержнем</h3>
+                    <p>Для аккуратных заметок и зарисовок</p>
+                    <div class="product-bottom">
+                        <span class="price">190 ₽</span>
+                        <button
+                            class="small-btn"
+                            data-add
+                            data-id="pen"
+                            data-name="Ручка с тонким стержнем"
+                            data-price="190"
+                            type="button">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-visual">
+                    <img src="images/planner.jpg" alt="Планер на неделю">
+                </div>
+                <div class="product-info">
+                    <h3>Планер на неделю</h3>
+                    <p>Поможет собрать планы в одном месте</p>
+                    <div class="product-bottom">
+                        <span class="price">450 ₽</span>
+                        <button
+                            class="small-btn"
+                            data-add
+                            data-id="planner"
+                            data-name="Планер на неделю"
+                            data-price="450"
+                            type="button">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-visual">
+                    <img class="crayons-img" src="images/crayons.png" alt="Набор карандашей">
+                </div>
+                <div class="product-info">
+                    <h3>Набор карандашей</h3>
+                    <p>10 оттенков для творчества</p>
+                    <div class="product-bottom">
+                        <span class="price">320 ₽</span>
+                        <button
+                            class="small-btn"
+                            data-add
+                            data-id="pencils"
+                            data-name="Набор карандашей"
+                            data-price="320"
+                            type="button">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-visual">
+                    <img src="images/folders.png" alt="Папка для документов">
+                </div>
+                <div class="product-info">
+                    <h3>Папка для документов</h3>
+                    <p>Для самых важных документов</p>
+                    <div class="product-bottom">
+                        <span class="price">270 ₽</span>
+                        <button
+                            class="small-btn"
+                            data-add
+                            data-id="folder"
+                            data-name="Папка для документов"
+                            data-price="270"
+                            type="button">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-visual">
+                    <img src="images/stickers.jpeg" alt="Набор наклеек">
+                </div>
+                <div class="product-info">
+                    <h3>Набор наклеек</h3>
+                    <p>Маленькие детали для вдохновения</p>
+                    <div class="product-bottom">
+                        <span class="price">150 ₽</span>
+                        <button
+                            class="small-btn"
+                            data-add
+                            data-id="stickers"
+                            data-name="Набор наклеек"
+                            data-price="150"
+                            type="button">
+                            В корзину
+                        </button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-info">
+            <span>
+                Часы работы:<br>
+                будни, 10:00–18:00
+            </span>
+            <span>
+                Адрес:<br>
+                Большой Каретный переулок, д. 4
+            </span>
+        </div>
+        <div class="footer-copy">
+            © 2026 paperly<br>
+            все права защищены
+        </div>
+        <div class="socials">
+            <a href="#" aria-label="ВКонтакте"><img src="images/vk.svg" alt=""></a>
+            <a href="#" aria-label="Telegram"><img src="images/telegram.svg" alt=""></a>
+        </div>
+    </footer>
+
+</body>
+</html>
