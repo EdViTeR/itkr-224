@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>активная тренировка — Gymie</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="боковая навигация">
+        <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span class="wordmark">gymie<span class="brand-accent">.</span></span></a>
+        <nav aria-label="основные разделы">
+          <ul class="nav">
+            <li>
+              <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+            </li>
+            <li>
+              <a href="training.html" class="nav-item" aria-current="page"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+            </li>
+            <li>
+              <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+            </li>
+            <li>
+              <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-meta">
+          <a class="nav-item" href="profile.html"><span class="icon settings" aria-hidden="true">⚙︎</span><span class="nav-label">настройки</span></a>
+        </div>
+      </aside>
+      <main class="main view" id="view-workout">
+        <div class="mobile-brand">
+          <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span>gymie<span class="span-value-1">.</span></span></a>
+          <a class="mobile-settings" href="profile.html" aria-label="настройки">настройки</a>
+        </div>
+        <header class="topbar view-title workout-title">
+          <div>
+            <p class="date">23 декабря</p>
+            <h1>активная тренировка</h1>
+          </div>
+          <div class="top-actions">
+            <a class="button plain-button" href="index.html">свернуть</a>
+            <a class="button pink-button" href="workout-finish-upper.html">завершить</a>
+          </div>
+        </header>
+        <div class="workout-layout">
+          <section class="surface session-head">
+            <div>
+              <p class="label">по плану</p>
+              <h2 class="session-name">тренировка на верх</h2>
+              <p class="label">4 упражнения · 12 рабочих подходов</p>
+            </div>
+            <div class="session-stats">
+              <div class="session-stat">
+                <span class="digits" id="session-elapsed">00:00</span>
+                <p class="label">длительность</p>
+              </div>
+              <div class="session-stat">
+                <span class="digits" id="session-count">00/12</span>
+                <p class="label">подходы</p>
+              </div>
+            </div>
+            <div class="session-progress" role="progressbar" aria-label="выполненные подходы" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
+              <span></span>
+            </div>
+            <p class="label static-note">ввод подходов — счётчики и таймер пока не рассчитываются.</p>
+          </section>
+          <div class="exercise-stack">
+            <details class="surface exercise-card" id="exercise-1" open>
+              <summary><span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span><div class="exercise-title">
+                  <h2>тяга верхнего блока</h2>
+                  <p>блок · план 3 × 12</p>
+                </div><span class="exercise-count">0/3</span></summary>
+              <div class="exercise-content">
+                <p class="previous-note">предыдущая тренировка · 30 кг × 12, RIR 2 · 22 декабря</p>
+                <table class="set-grid">
+                  <thead>
+                    <tr>
+                      <th>подход</th>
+                      <th>вес, кг</th>
+                      <th>повт.</th>
+                      <th>RIR</th>
+                      <th>готово</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="set-number">1</td>
+                      <td><input aria-label="тяга верхнего блока, подход 1, вес" type="number" min="0" step="0.5" value="30"></td>
+                      <td><input aria-label="тяга верхнего блока, подход 1, повторения" type="number" min="1" step="1" value="12"></td>
+                      <td><input aria-label="тяга верхнего блока, подход 1, RIR" type="number" min="0" max="10" step="1" placeholder="—"></td>
+                      <td><input type="checkbox" class="set-check" aria-label="тяга верхнего блока, подход 1, выполнен"></td>
+                    </tr>
+                    <tr>
+                      <td class="set-number">2</td>
+                      <td><input aria-label="тяга верхнего блока, подход 2, вес" type="number" min="0" step="0.5" value="30"></td>
+                      <td><input aria-label="тяга верхнего блока, подход 2, повторения" type="number" min="1" step="1" value="12"></td>
+                      <td><input aria-label="тяга верхнего блока, подход 2, RIR" type="number" min="0" max="10" step="1" placeholder="—"></td>
+                      <td><input type="checkbox" class="set-check" aria-label="тяга верхнего блока, подход 2, выполнен"></td>
+                    </tr>
+                    <tr>
+                      <td class="set-number">3</td>
+                      <td><input aria-label="тяга верхнего блока, подход 3, вес" type="number" min="0" step="0.5" value="30"></td>
+                      <td><input aria-label="тяга верхнего блока, подход 3, повторения" type="number" min="1" step="1" value="12"></td>
+                      <td><input aria-label="тяга верхнего блока, подход 3, RIR" type="number" min="0" max="10" step="1" placeholder="—"></td>
+                      <td><input type="checkbox" class="set-check" aria-label="тяга верхнего блока, подход 3, выполнен"></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <input class="exercise-note" type="text" aria-label="заметка: тяга верхнего блока" placeholder="заметка к упражнению">
+                <p class="label">вес и повторения предложены по прошлой тренировке. RIR — необязательно.</p>
+              </div>
+            </details>
+            <details class="surface exercise-card" id="exercise-2">
+              <summary><span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span><div class="exercise-title">
+                  <h2>горизонтальная тяга</h2>
+                  <p>блок · план 3 × 12</p>
+                </div><span class="exercise-count">0/3</span></summary>
+              <div class="exercise-content">
+                <p class="previous-note">предыдущая тренировка · 30 кг × 12, RIR 2 · 22 декабря</p>
+                <table class="set-grid">
+                  <thead>
+                    <tr>
+                      <th>подход</th>
+                      <th>вес, кг</th>
+                      <th>повт.</th>
+                      <th>RIR</th>
+                      <th>готово</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="set-number">1</td>
+                      <td><input aria-label="горизонтальная тяга, подход 1, вес" type="number" min="0" step="0.5" value="30"></td>
+                      <td><input aria-label="горизонтальная тяга, подход 1, повторения" type="number" min="1" step="1" value="12"></td>
+                      <td><input aria-label="горизонтальная тяга, подход 1, RIR" type="number" min="0" max="10" step="1" placeholder="—"></td>
+                      <td><input type="checkbox" class="set-check" aria-label="горизонтальная тяга, подход 1, выполнен"></td>
+                    </tr>
+                    <tr>
+                      <td class="set-number">2</td>
+                      <td><input aria-label="горизонтальная тяга, подход 2, вес" type="number" min="0" step="0.5" value="30"></td>
+                      <td><input aria-label="горизонтальная тяга, подход 2, повторения" type="number" min="1" step="1" value="12"></td>
+                      <td><input aria-label="горизонтальная тяга, подход 2, RIR" type="number" min="0" max="10" step="1" placeholder="—"></td>
+                      <td><input type="checkbox" class="set-check" aria-label="горизонтальная тяга, подход 2, выполнен"></td>
+                    </tr>
+                    <tr>
+                      <td class="set-number">3</td>
+                      <td><input aria-label="горизонтальная тяга, подход 3, вес" type="number" min="0" step="0.5" value="30"></td>
+                      <td><input aria-label="горизонтальная тяга, подход 3, повторения" type="number" min="1" step="1" value="12"></td>
+                      <td><input aria-label="горизонтальная тяга, подход 3, RIR" type="number" min="0" max="10" step="1" placeholder="—"></td>
+                      <td><input type="checkbox" class="set-check" aria-label="горизонтальная тяга, подход 3, выполнен"></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <input class="exercise-note" type="text" aria-label="заметка: горизонтальная тяга" placeholder="заметка к упражнению">
+                <p class="label">вес и повторения предложены по прошлой тренировке. RIR — необязательно.</p>
+              </div>
+            </details>
+            <details class="surface exercise-card" id="exercise-3">
+              <summary><span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span><div class="exercise-title">
+                  <h2>жим от груди</h2>
+                  <p>тренажёр · план 3 × 10</p>
+                </div><span class="exercise-count">0/3</span></summary>
+              <div class="exercise-content">
+                <p class="previous-note">предыдущая тренировка · 25 кг × 10, RIR 2 · 22 декабря</p>
+                <table class="set-grid">
+                  <thead>
+                    <tr>
+                      <th>подход</th>
+                      <th>вес, кг</th>
+                      <th>повт.</th>
+                      <th>RIR</th>
+                      <th>готово</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="set-number">1</td>
+                      <td><input aria-label="жим от груди, подход 1, вес" type="number" min="0" step="0.5" value="25"></td>
+                      <td><input aria-label="жим от груди, подход 1, повторения" type="number" min="1" step="1" value="10"></td>
+                      <td><input aria-label="жим от груди, подход 1, RIR" type="number" min="0" max="10" step="1" placeholder="—"></td>
+                      <td><input type="checkbox" class="set-check" aria-label="жим от груди, подход 1, выполнен"></td>
+                    </tr>
+                    <tr>
+                      <td class="set-number">2</td>
+                      <td><input aria-label="жим от груди, подход 2, вес" type="number" min="0" step="0.5" value="25"></td>
+                      <td><input aria-label="жим от груди, подход 2, повторения" type="number" min="1" step="1" value="10"></td>
+                      <td><input aria-label="жим от груди, подход 2, RIR" type="number" min="0" max="10" step="1" placeholder="—"></td>
+                      <td><input type="checkbox" class="set-check" aria-label="жим от груди, подход 2, выполнен"></td>
+                    </tr>
+                    <tr>
+                      <td class="set-number">3</td>
+                      <td><input aria-label="жим от груди, подход 3, вес" type="number" min="0" step="0.5" value="25"></td>
+                      <td><input aria-label="жим от груди, подход 3, повторения" type="number" min="1" step="1" value="10"></td>
+                      <td><input aria-label="жим от груди, подход 3, RIR" type="number" min="0" max="10" step="1" placeholder="—"></td>
+                      <td><input type="checkbox" class="set-check" aria-label="жим от груди, подход 3, выполнен"></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <input class="exercise-note" type="text" aria-label="заметка: жим от груди" placeholder="заметка к упражнению">
+                <p class="label">вес и повторения предложены по прошлой тренировке. RIR — необязательно.</p>
+              </div>
+            </details>
+            <details class="surface exercise-card" id="exercise-4">
+              <summary><span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span><div class="exercise-title">
+                  <h2>разгибание рук на блоке</h2>
+                  <p>блок · план 3 × 12</p>
+                </div><span class="exercise-count">0/3</span></summary>
+              <div class="exercise-content">
+                <p class="previous-note">предыдущая тренировка · 12 кг × 12, RIR 2 · 22 декабря</p>
+                <table class="set-grid">
+                  <thead>
+                    <tr>
+                      <th>подход</th>
+                      <th>вес, кг</th>
+                      <th>повт.</th>
+                      <th>RIR</th>
+                      <th>готово</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="set-number">1</td>
+                      <td><input aria-label="разгибание рук на блоке, подход 1, вес" type="number" min="0" step="0.5" value="12"></td>
+                      <td><input aria-label="разгибание рук на блоке, подход 1, повторения" type="number" min="1" step="1" value="12"></td>
+                      <td><input aria-label="разгибание рук на блоке, подход 1, RIR" type="number" min="0" max="10" step="1" placeholder="—"></td>
+                      <td><input type="checkbox" class="set-check" aria-label="разгибание рук на блоке, подход 1, выполнен"></td>
+                    </tr>
+                    <tr>
+                      <td class="set-number">2</td>
+                      <td><input aria-label="разгибание рук на блоке, подход 2, вес" type="number" min="0" step="0.5" value="12"></td>
+                      <td><input aria-label="разгибание рук на блоке, подход 2, повторения" type="number" min="1" step="1" value="12"></td>
+                      <td><input aria-label="разгибание рук на блоке, подход 2, RIR" type="number" min="0" max="10" step="1" placeholder="—"></td>
+                      <td><input type="checkbox" class="set-check" aria-label="разгибание рук на блоке, подход 2, выполнен"></td>
+                    </tr>
+                    <tr>
+                      <td class="set-number">3</td>
+                      <td><input aria-label="разгибание рук на блоке, подход 3, вес" type="number" min="0" step="0.5" value="12"></td>
+                      <td><input aria-label="разгибание рук на блоке, подход 3, повторения" type="number" min="1" step="1" value="12"></td>
+                      <td><input aria-label="разгибание рук на блоке, подход 3, RIR" type="number" min="0" max="10" step="1" placeholder="—"></td>
+                      <td><input type="checkbox" class="set-check" aria-label="разгибание рук на блоке, подход 3, выполнен"></td>
+                    </tr>
+                  </tbody>
+                </table>
+                <input class="exercise-note" type="text" aria-label="заметка: разгибание рук на блоке" placeholder="заметка к упражнению">
+                <p class="label">вес и повторения предложены по прошлой тренировке. RIR — необязательно.</p>
+              </div>
+            </details>
+          </div>
+          <aside class="workout-rail" aria-label="инструменты тренировки">
+            <section class="surface timer-card">
+              <div class="heading">
+                <h2>отдых</h2>
+                <span class="aux" id="rest-status">готов</span>
+              </div>
+              <label class="timer-picker">время отдыха<select id="rest-duration">
+                  <option value="60">60 сек</option>
+                  <option value="90" selected>90 сек</option>
+                  <option value="120">120 сек</option>
+                  <option value="180">180 сек</option>
+                </select></label>
+              <div class="timer-display">
+                <span class="digits" id="rest-clock" role="timer">01:30</span>
+              </div>
+              <div class="timer-meter">
+                <span></span>
+              </div>
+              <div class="timer-buttons">
+                <button class="button pink-button" id="rest-start" disabled title="доступно в функциональной версии">старт</button>
+                <button class="button muted-on-dark" id="rest-add" disabled title="доступно в функциональной версии">+30 сек</button>
+                <button class="button muted-on-dark" id="rest-reset" disabled title="доступно в функциональной версии">сброс</button>
+              </div>
+              <label class="timer-auto"><input type="checkbox" id="auto-rest"> автостарт после подхода</label>
+            </section>
+            <section class="surface session-plan">
+              <div class="heading">
+                <h2>план тренировки</h2>
+                <span class="aux">4 упражнения</span>
+              </div>
+              <ol>
+                <li>
+                  <a href="#exercise-1">тяга верхнего блока</a>
+                  <span>3 × 12</span>
+                </li>
+                <li>
+                  <a href="#exercise-2">горизонтальная тяга</a>
+                  <span>3 × 12</span>
+                </li>
+                <li>
+                  <a href="#exercise-3">жим от груди</a>
+                  <span>3 × 10</span>
+                </li>
+                <li>
+                  <a href="#exercise-4">разгибание рук на блоке</a>
+                  <span>3 × 12</span>
+                </li>
+              </ol>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="основные разделы">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+        </li>
+        <li>
+          <a href="training.html" class="nav-item" aria-current="page"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+        </li>
+        <li>
+          <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+        </li>
+        <li>
+          <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+        </li>
+      </ul>
+    </nav>
+  </body>
+</html>

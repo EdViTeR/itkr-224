@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>тренировки — Gymie</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="боковая навигация">
+        <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span class="wordmark">gymie<span class="brand-accent">.</span></span></a>
+        <nav aria-label="основные разделы">
+          <ul class="nav">
+            <li>
+              <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+            </li>
+            <li>
+              <a href="training.html" class="nav-item" aria-current="page"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+            </li>
+            <li>
+              <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+            </li>
+            <li>
+              <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-meta">
+          <a class="nav-item" href="profile.html"><span class="icon settings" aria-hidden="true">⚙︎</span><span class="nav-label">настройки</span></a>
+        </div>
+      </aside>
+      <main class="main view" id="view-training">
+        <div class="mobile-brand">
+          <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span>gymie<span class="span-value-1">.</span></span></a>
+          <a class="mobile-settings" href="profile.html" aria-label="настройки">настройки</a>
+        </div>
+        <header class="topbar view-title">
+          <div>
+            <p class="date">дневник и упражнения</p>
+            <h1>тренировки</h1>
+          </div>
+          <div class="top-actions">
+            <a class="button" href="template-new.html"><span class="plus">+</span> новый шаблон</a>
+          </div>
+        </header>
+        <nav class="training-tabs" aria-label="подразделы тренировок">
+          <a href="training.html">история</a>
+          <a href="templates.html">шаблоны</a>
+          <a href="exercises.html" aria-current="page">библиотека</a>
+        </nav>
+        <section class="training-subview" id="training-custom">
+          <a class="detail-back" href="exercises.html">‹ библиотека</a>
+          <article class="surface editor">
+            <div class="detail-heading">
+              <h2>пользовательское упражнение</h2>
+              <p>создание записи будет доступно после подключения хранения.</p>
+            </div>
+            <div class="editor-form-grid">
+              <label class="editor-control wide">название<input type="text" placeholder="название упражнения"></label>
+              <label class="editor-control">семейство<input type="text" placeholder="существующее или новое"></label>
+              <label class="editor-control">вариация<input type="text" placeholder="уточнение техники"></label>
+              <label class="editor-control">оборудование<select>
+                  <option>выбрать</option>
+                  <option value="блок">блок</option>
+                  <option value="гантели">гантели</option>
+                  <option value="тренажёр">тренажёр</option>
+                  <option value="штанга">штанга</option>
+                  <option value="свой вес">свой вес</option>
+                  <option value="другое">другое</option>
+                </select></label>
+              <label class="editor-control">стороны<select>
+                  <option value="двустороннее">двустороннее</option>
+                  <option value="одностороннее">одностороннее</option>
+                </select></label>
+              <label class="editor-control">основные мышцы<select>
+                  <option>выбрать</option>
+                  <option value="бицепс">бицепс</option>
+                  <option value="грудные">грудные</option>
+                  <option value="задняя поверхность бедра">задняя поверхность бедра</option>
+                  <option value="квадрицепс">квадрицепс</option>
+                  <option value="плечи">плечи</option>
+                  <option value="спина">спина</option>
+                  <option value="трицепс">трицепс</option>
+                  <option value="ягодичные">ягодичные</option>
+                </select></label>
+              <label class="editor-control">вспомогательные мышцы<input type="text" placeholder="необязательно"></label>
+              <label class="editor-control wide">описание техники<textarea placeholder="необязательно"></textarea></label>
+            </div>
+            <div class="editor-actions">
+              <span class="label">данные формы не сохраняются</span>
+              <a class="button" href="exercises.html">к библиотеке</a>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="основные разделы">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+        </li>
+        <li>
+          <a href="training.html" class="nav-item" aria-current="page"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+        </li>
+        <li>
+          <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+        </li>
+        <li>
+          <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+        </li>
+      </ul>
+    </nav>
+  </body>
+</html>

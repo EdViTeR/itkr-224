@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>тренировки — Gymie</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="боковая навигация">
+        <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span class="wordmark">gymie<span class="brand-accent">.</span></span></a>
+        <nav aria-label="основные разделы">
+          <ul class="nav">
+            <li>
+              <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+            </li>
+            <li>
+              <a href="training.html" class="nav-item" aria-current="page"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+            </li>
+            <li>
+              <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+            </li>
+            <li>
+              <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-meta">
+          <a class="nav-item" href="profile.html"><span class="icon settings" aria-hidden="true">⚙︎</span><span class="nav-label">настройки</span></a>
+        </div>
+      </aside>
+      <main class="main view" id="view-training">
+        <div class="mobile-brand">
+          <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span>gymie<span class="span-value-1">.</span></span></a>
+          <a class="mobile-settings" href="profile.html" aria-label="настройки">настройки</a>
+        </div>
+        <header class="topbar view-title">
+          <div>
+            <p class="date">дневник и упражнения</p>
+            <h1>тренировки</h1>
+          </div>
+          <div class="top-actions">
+            <a class="button" href="template-new.html"><span class="plus">+</span> новый шаблон</a>
+          </div>
+        </header>
+        <nav class="training-tabs" aria-label="подразделы тренировок">
+          <a href="training.html" aria-current="page">история</a>
+          <a href="templates.html">шаблоны</a>
+          <a href="exercises.html">библиотека</a>
+        </nav>
+        <section class="training-subview" id="training-history">
+          <section class="surface training-overview">
+            <div>
+              <p class="label">21–27 декабря · эта неделя</p>
+              <h2>выполненные тренировки</h2>
+            </div>
+            <div class="stat">
+              <span class="digits">02</span>
+              <p class="label">тренировки</p>
+            </div>
+            <div class="stat">
+              <span class="digits">24</span>
+              <p class="label">рабочих подхода</p>
+            </div>
+          </section>
+          <section class="surface">
+            <div class="section-title-row">
+              <h2>история</h2>
+              <span class="label" id="history-count">4 записи</span>
+            </div>
+            <div class="history-tools">
+              <label class="filter-label">период<select id="history-period">
+                  <option value="all">вся история</option>
+                  <option value="week">эта неделя</option>
+                  <option value="month">декабрь</option>
+                </select></label>
+              <label class="filter-label">тренировочный день<select id="history-program">
+                  <option value="all">все тренировки</option>
+                  <option value="a">тренировка на низ</option>
+                  <option value="b">тренировка на верх</option>
+                </select></label>
+            </div>
+            <p class="label">записи пока не фильтруются</p>
+            <div class="history-list">
+              <a href="history-22.html" class="surface history-row"><div class="history-date">
+                  <strong>22</strong>
+                  <span>дек.</span>
+                </div><div class="history-text">
+                  <h3>тренировка на верх</h3>
+                  <span class="history-meta">4 упражнения</span>
+                </div><div class="history-kpis">
+                  <div>
+                    <strong>52 мин</strong>
+                    <small>время</small>
+                  </div>
+                  <div>
+                    <strong>12/12</strong>
+                    <small>подходы</small>
+                  </div>
+                </div><span class="history-status" aria-label="выполнено"><i></i>выполнено</span><span class="row-arrow" aria-hidden="true">›</span></a>
+              <a href="history-21.html" class="surface history-row"><div class="history-date">
+                  <strong>21</strong>
+                  <span>дек.</span>
+                </div><div class="history-text">
+                  <h3>тренировка на низ</h3>
+                  <span class="history-meta">4 упражнения</span>
+                </div><div class="history-kpis">
+                  <div>
+                    <strong>49 мин</strong>
+                    <small>время</small>
+                  </div>
+                  <div>
+                    <strong>12/12</strong>
+                    <small>подходы</small>
+                  </div>
+                </div><span class="history-status" aria-label="выполнено"><i></i>выполнено</span><span class="row-arrow" aria-hidden="true">›</span></a>
+              <a href="history-18.html" class="surface history-row"><div class="history-date">
+                  <strong>18</strong>
+                  <span>дек.</span>
+                </div><div class="history-text">
+                  <h3>тренировка на низ</h3>
+                  <span class="history-meta">4 упражнения</span>
+                </div><div class="history-kpis">
+                  <div>
+                    <strong>51 мин</strong>
+                    <small>время</small>
+                  </div>
+                  <div>
+                    <strong>11/12</strong>
+                    <small>подходы</small>
+                  </div>
+                </div><span class="history-status partial" aria-label="частично"><i></i>частично</span><span class="row-arrow" aria-hidden="true">›</span></a>
+              <a href="history-15.html" class="surface history-row"><div class="history-date">
+                  <strong>15</strong>
+                  <span>дек.</span>
+                </div><div class="history-text">
+                  <h3>тренировка на верх</h3>
+                  <span class="history-meta">4 упражнения</span>
+                </div><div class="history-kpis">
+                  <div>
+                    <strong>46 мин</strong>
+                    <small>время</small>
+                  </div>
+                  <div>
+                    <strong>12/12</strong>
+                    <small>подходы</small>
+                  </div>
+                </div><span class="history-status" aria-label="выполнено"><i></i>выполнено</span><span class="row-arrow" aria-hidden="true">›</span></a>
+            </div>
+            <p id="history-empty" class="empty-state" hidden>нет тренировок по выбранным фильтрам</p>
+          </section>
+        </section>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="основные разделы">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+        </li>
+        <li>
+          <a href="training.html" class="nav-item" aria-current="page"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+        </li>
+        <li>
+          <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+        </li>
+        <li>
+          <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+        </li>
+      </ul>
+    </nav>
+  </body>
+</html>

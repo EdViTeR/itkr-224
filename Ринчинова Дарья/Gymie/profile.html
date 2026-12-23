@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>настройки — Gymie</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="боковая навигация">
+        <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span class="wordmark">gymie<span class="brand-accent">.</span></span></a>
+        <nav aria-label="основные разделы">
+          <ul class="nav">
+            <li>
+              <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+            </li>
+            <li>
+              <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+            </li>
+            <li>
+              <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+            </li>
+            <li>
+              <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-meta">
+          <a class="nav-item" href="profile.html" aria-current="page"><span class="icon settings" aria-hidden="true">⚙︎</span><span class="nav-label">настройки</span></a>
+        </div>
+      </aside>
+      <main class="main">
+        <div class="mobile-brand">
+          <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span>gymie<span class="brand-accent">.</span></span></a>
+          <a class="mobile-settings" href="profile.html" aria-label="настройки">настройки</a>
+        </div>
+        <header class="topbar">
+          <div>
+            <p class="date">профиль и предпочтения</p>
+            <h1>настройки</h1>
+          </div>
+        </header>
+        <div class="settings-grid">
+          <section class="surface settings-card">
+            <div class="heading">
+              <h2>профиль</h2>
+            </div>
+            <label class="editor-control">имя<input type="text" placeholder="как к тебе обращаться"></label>
+            <label class="editor-control">рост, см<input type="number" placeholder="необязательно"></label>
+            <p class="label">аккаунт и синхронизация — после подключения сервера.</p>
+          </section>
+          <section class="surface settings-card">
+            <div class="heading">
+              <h2>единицы измерения</h2>
+            </div>
+            <label class="editor-control">масса<select>
+                <option>кг</option>
+                <option>фунты</option>
+              </select></label>
+            <label class="editor-control">обхваты<select>
+                <option>см</option>
+                <option>дюймы</option>
+              </select></label>
+            <label class="editor-control">оценка усилия<select>
+                <option>RIR</option>
+                <option>RPE</option>
+              </select></label>
+          </section>
+          <section class="surface settings-card">
+            <div class="heading">
+              <h2>таймер отдыха</h2>
+            </div>
+            <label class="editor-control">время по умолчанию, сек<input type="number" min="0" value="90"></label>
+            <label class="settings-toggle"><input type="checkbox" checked>ручной запуск таймера</label>
+            <label class="settings-toggle"><input type="checkbox">автозапуск после подхода</label>
+            <p class="label">время можно будет изменять отдельно для каждого упражнения.</p>
+          </section>
+          <section class="surface settings-card">
+            <div class="heading">
+              <h2>жидкость</h2>
+            </div>
+            <label class="settings-toggle"><input type="checkbox" checked>использовать дневную цель</label>
+            <label class="editor-control">ручная цель, мл<input type="number" min="1" value="2000"></label>
+            <a class="section-link" href="water.html">история жидкости ›</a>
+          </section>
+          <section class="surface settings-card">
+            <div class="heading">
+              <h2>видимость модулей</h2>
+            </div>
+            <label class="settings-toggle"><input type="checkbox" checked>жидкость</label>
+            <label class="settings-toggle"><input type="checkbox" checked>состав тела</label>
+            <label class="settings-toggle"><input type="checkbox" checked>антропометрия</label>
+            <p class="label">отключение модуля не будет удалять предыдущие записи.</p>
+          </section>
+          <section class="surface settings-card">
+            <div class="heading">
+              <h2>данные приложения</h2>
+            </div>
+            <p class="detail-text">это автономный HTML/CSS-прототип. настройки и записи пока не сохраняются.</p>
+            <p class="label">экспорт, авторизация и синхронизация будут добавлены на функциональном этапе.</p>
+            <a class="button" href="index.html">на главную</a>
+          </section>
+        </div>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="основные разделы">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+        </li>
+        <li>
+          <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+        </li>
+        <li>
+          <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+        </li>
+        <li>
+          <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+        </li>
+      </ul>
+    </nav>
+  </body>
+</html>

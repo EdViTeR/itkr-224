@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>план — Gymie</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="боковая навигация">
+        <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span class="wordmark">gymie<span class="brand-accent">.</span></span></a>
+        <nav aria-label="основные разделы">
+          <ul class="nav">
+            <li>
+              <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+            </li>
+            <li>
+              <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+            </li>
+            <li>
+              <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+            </li>
+            <li>
+              <a href="plan.html" class="nav-item" aria-current="page"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-meta">
+          <a class="nav-item" href="profile.html"><span class="icon settings" aria-hidden="true">⚙︎</span><span class="nav-label">настройки</span></a>
+        </div>
+      </aside>
+      <main class="main view" id="view-plan">
+        <div class="mobile-brand">
+          <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span>gymie<span class="span-value-1">.</span></span></a>
+          <a class="mobile-settings" href="profile.html" aria-label="настройки">настройки</a>
+        </div>
+        <header class="topbar view-title">
+          <div>
+            <p class="date">тренировочное планирование</p>
+            <h1>план</h1>
+          </div>
+          <div class="top-actions">
+            <a class="button" href="plan-event.html"><span class="plus">+</span> тренировка</a>
+          </div>
+        </header>
+        <nav class="training-tabs plan-tabs" aria-label="подразделы плана">
+          <a href="plan.html">календарь</a>
+          <a href="programs.html">программы</a>
+          <a href="goals.html">цели</a>
+          <a href="specialization.html" aria-current="page">специализация</a>
+        </nav>
+        <section class="plan-subview" id="plan-special-editor">
+          <a class="detail-back" href="specialization.html">‹ специализация</a>
+          <article class="surface editor plan-form">
+            <div class="detail-heading">
+              <h2>редактирование цикла</h2>
+              <p>индивидуальные диапазоны</p>
+            </div>
+            <div class="plan-form-grid">
+              <label class="editor-control">название<input type="text" value="акцент на ягодичные"></label>
+              <label class="editor-control">начало<input type="date" value="2026-12-21"></label>
+              <label class="editor-control">длительность, недель<input type="number" min="1" value="6" list="cycle-lengths"><datalist id="cycle-lengths"><option value="4"></option><option value="6"></option><option value="8"></option><option value="12"></option></datalist></label>
+            </div>
+            <div class="plan-form-section">
+              <h3>целевая недельная нагрузка</h3>
+              <p class="label">условно взвешенные подходы</p>
+              <div id="muscle-builder">
+                <div class="plan-muscle-row">
+                  <label>мышцы<select>
+                      <option value="ягодичные" selected>ягодичные</option>
+                      <option value="квадрицепс">квадрицепс</option>
+                      <option value="спина">спина</option>
+                      <option value="задняя поверхность бедра">задняя поверхность бедра</option>
+                      <option value="грудные">грудные</option>
+                      <option value="плечи">плечи</option>
+                      <option value="бицепс">бицепс</option>
+                      <option value="трицепс">трицепс</option>
+                      <option value="икроножные">икроножные</option>
+                      <option value="мышцы корпуса">мышцы корпуса</option>
+                    </select></label>
+                  <label>режим<select>
+                      <option value="priority" selected>приоритет</option>
+                      <option value="growth">развитие</option>
+                      <option value="maintain">поддержание</option>
+                    </select></label>
+                  <label>от<input type="number" min="0" step="0.5" value="12"></label>
+                  <label>до<input type="number" min="0" step="0.5" value="16"></label>
+                  <button type="button" class="remove-muscle" aria-label="удалить мышечную группу" disabled title="доступно в функциональной версии">×</button>
+                </div>
+                <div class="plan-muscle-row">
+                  <label>мышцы<select>
+                      <option value="ягодичные">ягодичные</option>
+                      <option value="квадрицепс" selected>квадрицепс</option>
+                      <option value="спина">спина</option>
+                      <option value="задняя поверхность бедра">задняя поверхность бедра</option>
+                      <option value="грудные">грудные</option>
+                      <option value="плечи">плечи</option>
+                      <option value="бицепс">бицепс</option>
+                      <option value="трицепс">трицепс</option>
+                      <option value="икроножные">икроножные</option>
+                      <option value="мышцы корпуса">мышцы корпуса</option>
+                    </select></label>
+                  <label>режим<select>
+                      <option value="priority">приоритет</option>
+                      <option value="growth" selected>развитие</option>
+                      <option value="maintain">поддержание</option>
+                    </select></label>
+                  <label>от<input type="number" min="0" step="0.5" value="8"></label>
+                  <label>до<input type="number" min="0" step="0.5" value="12"></label>
+                  <button type="button" class="remove-muscle" aria-label="удалить мышечную группу" disabled title="доступно в функциональной версии">×</button>
+                </div>
+                <div class="plan-muscle-row">
+                  <label>мышцы<select>
+                      <option value="ягодичные">ягодичные</option>
+                      <option value="квадрицепс">квадрицепс</option>
+                      <option value="спина" selected>спина</option>
+                      <option value="задняя поверхность бедра">задняя поверхность бедра</option>
+                      <option value="грудные">грудные</option>
+                      <option value="плечи">плечи</option>
+                      <option value="бицепс">бицепс</option>
+                      <option value="трицепс">трицепс</option>
+                      <option value="икроножные">икроножные</option>
+                      <option value="мышцы корпуса">мышцы корпуса</option>
+                    </select></label>
+                  <label>режим<select>
+                      <option value="priority">приоритет</option>
+                      <option value="growth">развитие</option>
+                      <option value="maintain" selected>поддержание</option>
+                    </select></label>
+                  <label>от<input type="number" min="0" step="0.5" value="6"></label>
+                  <label>до<input type="number" min="0" step="0.5" value="10"></label>
+                  <button type="button" class="remove-muscle" aria-label="удалить мышечную группу" disabled title="доступно в функциональной версии">×</button>
+                </div>
+              </div>
+              <button type="button" class="button" id="add-muscle" disabled title="доступно в функциональной версии">+ мышечная группа</button>
+            </div>
+            <div class="plan-form-section">
+              <h3>разгрузка</h3>
+              <label class="checkbox-line"><input type="checkbox" id="deload-enabled">запланировать вручную</label>
+              <label class="editor-control" id="deload-field">номер недели<input type="number" min="1" value="6"></label>
+            </div>
+            <div class="editor-actions">
+              <span class="label">изменения не сохраняются</span>
+              <a class="button pink-button" href="specialization.html">к циклу</a>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="основные разделы">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+        </li>
+        <li>
+          <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+        </li>
+        <li>
+          <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+        </li>
+        <li>
+          <a href="plan.html" class="nav-item" aria-current="page"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+        </li>
+      </ul>
+    </nav>
+  </body>
+</html>

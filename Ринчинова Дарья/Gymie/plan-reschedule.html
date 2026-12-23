@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>план — Gymie</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="боковая навигация">
+        <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span class="wordmark">gymie<span class="brand-accent">.</span></span></a>
+        <nav aria-label="основные разделы">
+          <ul class="nav">
+            <li>
+              <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+            </li>
+            <li>
+              <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+            </li>
+            <li>
+              <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+            </li>
+            <li>
+              <a href="plan.html" class="nav-item" aria-current="page"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-meta">
+          <a class="nav-item" href="profile.html"><span class="icon settings" aria-hidden="true">⚙︎</span><span class="nav-label">настройки</span></a>
+        </div>
+      </aside>
+      <main class="main view" id="view-plan">
+        <div class="mobile-brand">
+          <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span>gymie<span class="span-value-1">.</span></span></a>
+          <a class="mobile-settings" href="profile.html" aria-label="настройки">настройки</a>
+        </div>
+        <header class="topbar view-title">
+          <div>
+            <p class="date">тренировочное планирование</p>
+            <h1>план</h1>
+          </div>
+          <div class="top-actions">
+            <a class="button" href="plan-event.html"><span class="plus">+</span> тренировка</a>
+          </div>
+        </header>
+        <nav class="training-tabs plan-tabs" aria-label="подразделы плана">
+          <a href="plan.html" aria-current="page">календарь</a>
+          <a href="programs.html">программы</a>
+          <a href="goals.html">цели</a>
+          <a href="specialization.html">специализация</a>
+        </nav>
+        <section class="plan-subview" id="plan-reschedule">
+          <a class="detail-back" href="plan.html">‹ календарь</a>
+          <article class="surface editor plan-form">
+            <div class="detail-heading">
+              <h2>изменить план</h2>
+              <p id="plan-reschedule-label">тренировка на низ · 23 декабря</p>
+            </div>
+            <div class="plan-form-grid">
+              <label class="editor-control">действие<select id="plan-reschedule-action">
+                  <option value="move">перенести тренировку</option>
+                  <option value="cancel">отменить плановую тренировку</option>
+                </select></label>
+              <label class="editor-control" id="plan-newdate-label">новая дата<input type="date" id="plan-newdate" value="2026-12-24"></label>
+            </div>
+            <div class="plan-form-section">
+              <label class="editor-control">причина / заметка<textarea placeholder="необязательно"></textarea></label>
+              <p class="plan-status-note">плановые записи не изменяются.</p>
+            </div>
+            <div class="editor-actions">
+              <a class="button pink-button" href="plan.html">к календарю</a>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="основные разделы">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+        </li>
+        <li>
+          <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+        </li>
+        <li>
+          <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+        </li>
+        <li>
+          <a href="plan.html" class="nav-item" aria-current="page"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+        </li>
+      </ul>
+    </nav>
+  </body>
+</html>

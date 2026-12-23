@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>тренировки — Gymie</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="боковая навигация">
+        <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span class="wordmark">gymie<span class="brand-accent">.</span></span></a>
+        <nav aria-label="основные разделы">
+          <ul class="nav">
+            <li>
+              <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+            </li>
+            <li>
+              <a href="training.html" class="nav-item" aria-current="page"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+            </li>
+            <li>
+              <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+            </li>
+            <li>
+              <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-meta">
+          <a class="nav-item" href="profile.html"><span class="icon settings" aria-hidden="true">⚙︎</span><span class="nav-label">настройки</span></a>
+        </div>
+      </aside>
+      <main class="main view" id="view-training">
+        <div class="mobile-brand">
+          <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span>gymie<span class="span-value-1">.</span></span></a>
+          <a class="mobile-settings" href="profile.html" aria-label="настройки">настройки</a>
+        </div>
+        <header class="topbar view-title">
+          <div>
+            <p class="date">дневник и упражнения</p>
+            <h1>тренировки</h1>
+          </div>
+          <div class="top-actions">
+            <a class="button" href="template-new.html"><span class="plus">+</span> новый шаблон</a>
+          </div>
+        </header>
+        <nav class="training-tabs" aria-label="подразделы тренировок">
+          <a href="training.html">история</a>
+          <a href="templates.html">шаблоны</a>
+          <a href="exercises.html" aria-current="page">библиотека</a>
+        </nav>
+        <section class="training-subview" id="training-library">
+          <div class="section-title-row">
+            <h2>библиотека упражнений</h2>
+            <a class="button" href="exercise-new.html">+ своё</a>
+          </div>
+          <div class="library-tools">
+            <label class="filter-label search-filter">поиск<input id="exercise-search" type="search" placeholder="название или синоним"></label>
+            <label class="filter-label">мышцы<select id="exercise-muscle">
+                <option value="">все мышцы</option>
+                <option value="бицепс">бицепс</option>
+                <option value="грудные">грудные</option>
+                <option value="задняя поверхность бедра">задняя поверхность бедра</option>
+                <option value="квадрицепс">квадрицепс</option>
+                <option value="плечи">плечи</option>
+                <option value="спина">спина</option>
+                <option value="трицепс">трицепс</option>
+                <option value="ягодичные">ягодичные</option>
+              </select></label>
+            <label class="filter-label">оборудование<select id="exercise-equip">
+                <option value="">любое</option>
+                <option value="блок">блок</option>
+                <option value="гантели">гантели</option>
+                <option value="тренажёр">тренажёр</option>
+                <option value="штанга">штанга</option>
+              </select></label>
+            <label class="filter-label">паттерн<select id="exercise-pattern">
+                <option value="">все движения</option>
+                <option value="вертикальная тяга">вертикальная тяга</option>
+                <option value="горизонтальная тяга">горизонтальная тяга</option>
+                <option value="горизонтальный жим">горизонтальный жим</option>
+                <option value="наклон / тяга">наклон / тяга</option>
+                <option value="отведение бедра">отведение бедра</option>
+                <option value="отведение плеча">отведение плеча</option>
+                <option value="присед / жим ногами">присед / жим ногами</option>
+                <option value="разгибание бедра">разгибание бедра</option>
+                <option value="разгибание локтя">разгибание локтя</option>
+                <option value="сгибание колена">сгибание колена</option>
+                <option value="сгибание локтя">сгибание локтя</option>
+              </select></label>
+          </div>
+          <p class="label label-value-33" id="catalog-count">12 упражнений · поиск и фильтры пока не рассчитываются</p>
+          <div class="catalog-grid">
+            <a class="surface catalog-item" href="exercise-hip-thrust.html"><div class="catalog-top">
+                <span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span>
+                <span class="row-arrow" aria-hidden="true">›</span>
+              </div><div>
+                <h3>ягодичный мост</h3>
+                <p class="label">тренажёр · ягодичный мост</p>
+              </div><div class="catalog-bottom">
+                <span class="muscle-chip">ягодичные</span>
+              </div></a>
+            <a class="surface catalog-item" href="exercise-romanian-deadlift.html"><div class="catalog-top">
+                <span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span>
+                <span class="row-arrow" aria-hidden="true">›</span>
+              </div><div>
+                <h3>румынская тяга</h3>
+                <p class="label">штанга · тяга</p>
+              </div><div class="catalog-bottom">
+                <span class="muscle-chip">задняя поверхность бедра</span>
+              </div></a>
+            <a class="surface catalog-item" href="exercise-leg-press.html"><div class="catalog-top">
+                <span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span>
+                <span class="row-arrow" aria-hidden="true">›</span>
+              </div><div>
+                <h3>жим ногами</h3>
+                <p class="label">тренажёр · жим ногами</p>
+              </div><div class="catalog-bottom">
+                <span class="muscle-chip">квадрицепс</span>
+              </div></a>
+            <a class="surface catalog-item" href="exercise-leg-curl.html"><div class="catalog-top">
+                <span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span>
+                <span class="row-arrow" aria-hidden="true">›</span>
+              </div><div>
+                <h3>сгибание ног</h3>
+                <p class="label">тренажёр · сгибание ног</p>
+              </div><div class="catalog-bottom">
+                <span class="muscle-chip">задняя поверхность бедра</span>
+              </div></a>
+            <a class="surface catalog-item" href="exercise-lat-pulldown.html"><div class="catalog-top">
+                <span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span>
+                <span class="row-arrow" aria-hidden="true">›</span>
+              </div><div>
+                <h3>тяга верхнего блока</h3>
+                <p class="label">блок · вертикальная тяга</p>
+              </div><div class="catalog-bottom">
+                <span class="muscle-chip">спина</span>
+              </div></a>
+            <a class="surface catalog-item" href="exercise-row.html"><div class="catalog-top">
+                <span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span>
+                <span class="row-arrow" aria-hidden="true">›</span>
+              </div><div>
+                <h3>горизонтальная тяга</h3>
+                <p class="label">блок · горизонтальная тяга</p>
+              </div><div class="catalog-bottom">
+                <span class="muscle-chip">спина</span>
+              </div></a>
+            <a class="surface catalog-item" href="exercise-chest-press.html"><div class="catalog-top">
+                <span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span>
+                <span class="row-arrow" aria-hidden="true">›</span>
+              </div><div>
+                <h3>жим от груди</h3>
+                <p class="label">тренажёр · горизонтальный жим</p>
+              </div><div class="catalog-bottom">
+                <span class="muscle-chip">грудные</span>
+              </div></a>
+            <a class="surface catalog-item" href="exercise-triceps.html"><div class="catalog-top">
+                <span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span>
+                <span class="row-arrow" aria-hidden="true">›</span>
+              </div><div>
+                <h3>разгибание рук на блоке</h3>
+                <p class="label">блок · разгибание рук</p>
+              </div><div class="catalog-bottom">
+                <span class="muscle-chip">трицепс</span>
+              </div></a>
+            <a class="surface catalog-item" href="exercise-kickback.html"><div class="catalog-top">
+                <span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span>
+                <span class="row-arrow" aria-hidden="true">›</span>
+              </div><div>
+                <h3>отведение ноги назад</h3>
+                <p class="label">блок · разгибание бедра</p>
+              </div><div class="catalog-bottom">
+                <span class="muscle-chip">ягодичные</span>
+              </div></a>
+            <a class="surface catalog-item" href="exercise-abduction.html"><div class="catalog-top">
+                <span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span>
+                <span class="row-arrow" aria-hidden="true">›</span>
+              </div><div>
+                <h3>разведение ног</h3>
+                <p class="label">тренажёр · отведение бедра</p>
+              </div><div class="catalog-bottom">
+                <span class="muscle-chip">ягодичные</span>
+              </div></a>
+            <a class="surface catalog-item" href="exercise-biceps.html"><div class="catalog-top">
+                <span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span>
+                <span class="row-arrow" aria-hidden="true">›</span>
+              </div><div>
+                <h3>сгибание рук с гантелями</h3>
+                <p class="label">гантели · сгибание рук</p>
+              </div><div class="catalog-bottom">
+                <span class="muscle-chip">бицепс</span>
+              </div></a>
+            <a class="surface catalog-item" href="exercise-shoulders.html"><div class="catalog-top">
+                <span class="exercise-marker"><span class="icon dumbbell" aria-hidden="true"></span></span>
+                <span class="row-arrow" aria-hidden="true">›</span>
+              </div><div>
+                <h3>подъём гантелей в стороны</h3>
+                <p class="label">гантели · подъём рук</p>
+              </div><div class="catalog-bottom">
+                <span class="muscle-chip">плечи</span>
+              </div></a>
+          </div>
+          <p class="empty-state" id="catalog-empty" hidden>упражнения не найдены</p>
+        </section>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="основные разделы">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+        </li>
+        <li>
+          <a href="training.html" class="nav-item" aria-current="page"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+        </li>
+        <li>
+          <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+        </li>
+        <li>
+          <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+        </li>
+      </ul>
+    </nav>
+  </body>
+</html>

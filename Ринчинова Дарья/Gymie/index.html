@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>сегодня — Gymie</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="боковая навигация">
+        <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span class="wordmark">gymie<span class="brand-accent">.</span></span></a>
+        <nav aria-label="основные разделы">
+          <ul class="nav">
+            <li>
+              <a href="index.html" class="nav-item" aria-current="page"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+            </li>
+            <li>
+              <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+            </li>
+            <li>
+              <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+            </li>
+            <li>
+              <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-meta">
+          <a class="nav-item" href="profile.html"><span class="icon settings" aria-hidden="true">⚙︎</span><span class="nav-label">настройки</span></a>
+        </div>
+      </aside>
+      <main class="main view" id="view-today">
+        <div class="mobile-brand">
+          <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span>gymie<span class="span-value-1">.</span></span></a>
+          <a class="mobile-settings" href="profile.html" aria-label="настройки">настройки</a>
+        </div>
+        <header class="topbar">
+          <div>
+            <p class="date">среда, 23 декабря</p>
+            <h1>сегодня</h1>
+          </div>
+          <div class="top-actions">
+            <a class="button" href="weight-add.html"><span class="plus">+</span> добавить замер</a>
+          </div>
+        </header>
+        <div class="dashboard">
+          <section class="surface hero" id="training" aria-labelledby="training-title">
+            <div class="hero-copy">
+              <p class="label">по плану</p>
+              <h2 id="training-title">тренировка<br>на низ</h2>
+              <p class="meta">4 упражнения · 12 рабочих подходов</p>
+            </div>
+            <div class="hero-footer">
+              <a class="button primary" href="workout.html">начать тренировку <span class="round-arrow" aria-hidden="true">↗</span></a>
+              <a class="free-link" href="workout-free.html">свободная тренировка</a>
+            </div>
+            <div class="training-preview">
+              <h3>упражнения</h3>
+              <ul class="preview-list">
+                <li>
+                  <span>ягодичный мост</span>
+                  <span class="preview-sets">3 × 10</span>
+                </li>
+                <li>
+                  <span>румынская тяга</span>
+                  <span class="preview-sets">3 × 10</span>
+                </li>
+                <li>
+                  <span>жим ногами</span>
+                  <span class="preview-sets">3 × 12</span>
+                </li>
+                <li>
+                  <span>сгибание ног</span>
+                  <span class="preview-sets">3 × 12</span>
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section class="surface hydration" id="hydration" aria-labelledby="water-title">
+            <div class="heading">
+              <h2 id="water-title">вода</h2>
+              <span class="aux">сегодня</span>
+            </div>
+            <div class="hydration-content">
+              <div>
+                <div class="water-amount">
+                  <span class="digits volume">1,25</span>
+                  <span class="unit">л</span>
+                </div>
+                <p class="detail">ручная цель · 2 л</p>
+              </div>
+              <div class="ring" role="img" aria-label="выпито 62,5% от выбранной вручную цели">
+                <div class="ring-center">
+                  <span class="icon drop" aria-hidden="true"></span>
+                  <span>62,5%</span>
+                </div>
+              </div>
+            </div>
+            <div class="water-actions">
+              <a class="button light" href="index-water.html"><span class="plus">+</span> 250 мл</a>
+              <a class="section-link" href="water-add.html">другой объём <span class="icon arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <a class="section-link water-history-link" href="water.html">история жидкости ›</a>
+          </section>
+          <section class="surface week" id="week" aria-labelledby="week-title">
+            <div class="heading">
+              <h2 id="week-title">эта неделя</h2>
+              <span class="aux">21–27 декабря</span>
+            </div>
+            <div class="week-summary">
+              <span class="digits">02/04</span>
+              <span class="label">тренировки<br>выполнено / запланировано</span>
+            </div>
+            <div class="week-days" aria-label="план и факт текущей недели">
+              <div class="day done" aria-label="понедельник, 21, выполнено">
+                <small>пн</small>
+                <strong>21</strong>
+                <span class="status">✓</span>
+              </div>
+              <div class="day done" aria-label="вторник, 22, выполнено">
+                <small>вт</small>
+                <strong>22</strong>
+                <span class="status">✓</span>
+              </div>
+              <div class="day today planned" aria-label="среда, 23, сегодня запланировано">
+                <small>ср</small>
+                <strong>23</strong>
+                <span class="status"></span>
+              </div>
+              <div class="day rest" aria-label="четверг, 24, нет плана">
+                <small>чт</small>
+                <strong>24</strong>
+                <span class="status"></span>
+              </div>
+              <div class="day planned" aria-label="пятница, 25, запланировано">
+                <small>пт</small>
+                <strong>25</strong>
+                <span class="status"></span>
+              </div>
+              <div class="day rest" aria-label="суббота, 26, нет плана">
+                <small>сб</small>
+                <strong>26</strong>
+                <span class="status"></span>
+              </div>
+              <div class="day rest" aria-label="воскресенье, 27, нет плана">
+                <small>вс</small>
+                <strong>27</strong>
+                <span class="status"></span>
+              </div>
+            </div>
+            <div class="week-legend">
+              <span class="legend-item"><i class="legend-dot"></i> выполнено</span>
+              <span class="legend-item"><i class="legend-dot outline"></i> по плану</span>
+              <span class="legend-item"><i class="legend-dot rest"></i> без плана</span>
+            </div>
+          </section>
+          <section class="surface body" id="progress" aria-labelledby="progress-title">
+            <div class="heading">
+              <h2 id="progress-title">физический прогресс</h2>
+              <span class="aux">7 дней</span>
+            </div>
+            <div class="body-top">
+              <div>
+                <p class="metric-label">вес · 23 декабря</p>
+                <span class="digits">63,1</span>
+                <span class="unit">кг</span>
+                <p class="trend">среднее за 7 дней · 63,3 кг</p>
+              </div>
+              <figure class="spark" role="img" aria-label="фактические значения веса за 17–23 декабря: 63,6; 63,5; 63,4; 63,3; 63,2; 63,3; 63,1 кг">
+                <span class="line"></span>
+                <span class="point"></span>
+                <figcaption class="dates"><span>17 дек.</span><span>23 дек.</span></figcaption>
+              </figure>
+            </div>
+            <div class="measurements">
+              <a href="weight-add.html" class="button">+ вес</a>
+              <a href="inbody-add.html" class="button">+ InBody</a>
+              <a href="measurement-add.html" class="button">+ обхваты</a>
+            </div>
+          </section>
+          <section class="surface load" aria-labelledby="load-title">
+            <div class="heading">
+              <h2 id="load-title">мышечная нагрузка</h2>
+              <span class="aux">21–23 дек.</span>
+            </div>
+            <p class="label">рабочие подходы · прямые / косвенные</p>
+            <div class="load-row">
+              <span>ягодичные</span>
+              <div class="load-track" aria-hidden="true">
+                <span class="direct direct-value-2"></span>
+                <span class="indirect indirect-value-3"></span>
+              </div>
+              <span class="count">6 / 2</span>
+            </div>
+            <div class="load-row">
+              <span>квадрицепс</span>
+              <div class="load-track" aria-hidden="true">
+                <span class="direct direct-value-4"></span>
+                <span class="indirect indirect-value-3"></span>
+              </div>
+              <span class="count">3 / 2</span>
+            </div>
+            <div class="load-row">
+              <span>спина</span>
+              <div class="load-track" aria-hidden="true">
+                <span class="direct direct-value-5"></span>
+                <span class="indirect indirect-value-6"></span>
+              </div>
+              <span class="count">5 / 1</span>
+            </div>
+            <div class="week-legend">
+              <span class="legend-item"><i class="legend-dot direct"></i> прямые</span>
+              <span class="legend-item"><i class="legend-dot indirect"></i> косвенные</span>
+            </div>
+          </section>
+          <section class="surface insight" aria-labelledby="insight-title">
+            <div class="heading">
+              <h2 id="insight-title">подсказка</h2>
+              
+            </div>
+            <div class="insight-card">
+              <h3>сравнивай сопоставимые подходы</h3>
+              <p>для оценки силовой динамики учитывай вариацию упражнения, оборудование, повторения и RIR.</p>
+              <a class="section-link" href="recommendation.html">подробнее <span class="icon arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="основные разделы">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-item" aria-current="page"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+        </li>
+        <li>
+          <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+        </li>
+        <li>
+          <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+        </li>
+        <li>
+          <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+        </li>
+      </ul>
+    </nav>
+  </body>
+</html>

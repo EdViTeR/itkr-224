@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>план — Gymie</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="боковая навигация">
+        <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span class="wordmark">gymie<span class="brand-accent">.</span></span></a>
+        <nav aria-label="основные разделы">
+          <ul class="nav">
+            <li>
+              <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+            </li>
+            <li>
+              <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+            </li>
+            <li>
+              <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+            </li>
+            <li>
+              <a href="plan.html" class="nav-item" aria-current="page"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-meta">
+          <a class="nav-item" href="profile.html"><span class="icon settings" aria-hidden="true">⚙︎</span><span class="nav-label">настройки</span></a>
+        </div>
+      </aside>
+      <main class="main view" id="view-plan">
+        <div class="mobile-brand">
+          <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span>gymie<span class="span-value-1">.</span></span></a>
+          <a class="mobile-settings" href="profile.html" aria-label="настройки">настройки</a>
+        </div>
+        <header class="topbar view-title">
+          <div>
+            <p class="date">тренировочное планирование</p>
+            <h1>план</h1>
+          </div>
+          <div class="top-actions">
+            <a class="button" href="plan-event.html"><span class="plus">+</span> тренировка</a>
+          </div>
+        </header>
+        <nav class="training-tabs plan-tabs" aria-label="подразделы плана">
+          <a href="plan.html" aria-current="page">календарь</a>
+          <a href="programs.html">программы</a>
+          <a href="goals.html">цели</a>
+          <a href="specialization.html">специализация</a>
+        </nav>
+        <section class="plan-subview" id="plan-calendar">
+          <div class="plan-grid">
+            <section class="surface plan-calendar">
+              <div class="cal-head">
+                <div>
+                  <h2 id="cal-title">21–27 декабря</h2>
+                  <p class="label" id="cal-caption">план и факт · неделя</p>
+                </div>
+                <a class="button" id="cal-today" href="plan.html">сегодня</a>
+              </div>
+              <div class="cal-tools">
+                <div class="cal-month-switch">
+                  <button type="button" class="cal-icon" id="cal-prev" aria-label="предыдущий период" disabled title="доступно в функциональной версии">‹</button>
+                  <button type="button" class="cal-icon" id="cal-next" aria-label="следующий период" disabled title="доступно в функциональной версии">›</button>
+                </div>
+                <div class="cal-mode" aria-label="вид календаря">
+                  <a aria-pressed="false" href="plan.html">месяц</a>
+                  <a aria-pressed="true" href="plan-week.html">неделя</a>
+                </div>
+              </div>
+              <div class="cal-weekdays">
+                <span>пн</span>
+                <span>вт</span>
+                <span>ср</span>
+                <span>чт</span>
+                <span>пт</span>
+                <span>сб</span>
+                <span>вс</span>
+              </div>
+              <div class="cal-grid" id="cal-grid">
+                <a class="cal-cell done" aria-label="2026-12-21 · тренировка на низ · выполнено" aria-pressed="false" href="history-21.html"><span class="cal-num">21</span><span class="cal-event">низ ✓</span></a>
+                <a class="cal-cell done" aria-label="2026-12-22 · тренировка на верх · выполнено" aria-pressed="false" href="history-22.html"><span class="cal-num">22</span><span class="cal-event">верх ✓</span></a>
+                <a class="cal-cell today planned" aria-label="2026-12-23 · тренировка на низ · запланировано" aria-pressed="true" aria-current="date" href="#plan-day-panel"><span class="cal-num">23</span><span class="cal-event">низ </span></a>
+                <a class="cal-cell" aria-label="2026-12-24 · без плана" aria-pressed="false" href="plan-event.html"><span class="cal-num">24</span></a>
+                <a class="cal-cell planned" aria-label="2026-12-25 · тренировка на верх · запланировано" aria-pressed="false" href="day-2026-12-25.html"><span class="cal-num">25</span><span class="cal-event">верх </span></a>
+                <a class="cal-cell" aria-label="2026-12-26 · без плана" aria-pressed="false" href="plan-event.html"><span class="cal-num">26</span></a>
+                <a class="cal-cell" aria-label="2026-12-27 · без плана" aria-pressed="false" href="plan-event.html"><span class="cal-num">27</span></a>
+              </div>
+              <div class="cal-legend">
+                <span><i class="cal-key"></i> выполнено</span>
+                <span><i class="cal-key partial"></i> частично</span>
+                <span><i class="cal-key planned"></i> запланировано</span>
+                <span><i class="cal-key missed"></i> пропущено</span>
+                <span><i class="cal-key cancelled"></i> отменено</span>
+              </div>
+            </section>
+            <aside class="plan-side">
+              <section class="surface plan-day" id="plan-day-panel">
+                <div>
+                  <div class="day-display">
+                    <span class="digits">23</span>
+                    <div>
+                      <p>декабря</p>
+                      <p class="label">среда · сегодня</p>
+                    </div>
+                  </div>
+                  <h2>тренировка на низ</h2>
+                  <p class="label">запланировано · по программе</p>
+                </div>
+                <div class="day-facts">
+                  <div>
+                    <b>4</b>
+                    <span class="label">упражнения</span>
+                  </div>
+                  <div>
+                    <b>12</b>
+                    <span class="label">рабочих подходов</span>
+                  </div>
+                </div>
+                <div class="template-actions">
+                  <a class="button pink-button" href="workout.html">начать тренировку</a>
+                  <a class="button muted-on-dark" href="plan-reschedule.html">перенести / отменить</a>
+                </div>
+              </section>
+              <section class="surface plan-week-summary">
+                <div class="heading">
+                  <h2>эта неделя</h2>
+                  <span class="aux">21–27 дек.</span>
+                </div>
+                <div class="metric-main">
+                  <span class="digits">02/04</span>
+                </div>
+                <p class="metric-sub">выполнено / запланировано</p>
+                <div class="plan-progress" aria-label="2 из 4 тренировок">
+                  <span class="span-value-35"></span>
+                </div>
+                <a class="section-link" href="programs.html">к программе ›</a>
+              </section>
+            </aside>
+          </div>
+          <div class="plan-quick">
+            <a class="surface" href="goals.html"><div>
+                <h3>цели</h3>
+                <p class="label">2 активные цели</p>
+              </div><span class="row-arrow">›</span></a>
+            <a class="surface" href="specialization.html"><div>
+                <h3>специализация</h3>
+                <p class="label">приоритет · ягодичные</p>
+              </div><span class="row-arrow">›</span></a>
+          </div>
+        </section>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="основные разделы">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+        </li>
+        <li>
+          <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+        </li>
+        <li>
+          <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+        </li>
+        <li>
+          <a href="plan.html" class="nav-item" aria-current="page"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+        </li>
+      </ul>
+    </nav>
+  </body>
+</html>

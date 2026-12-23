@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>прогресс — Gymie</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="боковая навигация">
+        <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span class="wordmark">gymie<span class="brand-accent">.</span></span></a>
+        <nav aria-label="основные разделы">
+          <ul class="nav">
+            <li>
+              <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+            </li>
+            <li>
+              <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+            </li>
+            <li>
+              <a href="body.html" class="nav-item" aria-current="page"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+            </li>
+            <li>
+              <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-meta">
+          <a class="nav-item" href="profile.html"><span class="icon settings" aria-hidden="true">⚙︎</span><span class="nav-label">настройки</span></a>
+        </div>
+      </aside>
+      <main class="main view" id="view-progress">
+        <div class="mobile-brand">
+          <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span>gymie<span class="span-value-1">.</span></span></a>
+          <a class="mobile-settings" href="profile.html" aria-label="настройки">настройки</a>
+        </div>
+        <header class="topbar view-title">
+          <div>
+            <p class="date">личные результаты · 23 декабря</p>
+            <h1>прогресс</h1>
+          </div>
+          <div class="top-actions">
+            <a class="button" href="weight-add.html"><span class="plus">+</span> добавить замер</a>
+          </div>
+        </header>
+        <nav class="view-toolbar" aria-label="подразделы прогресса">
+          <a href="body.html#progress-weight">вес</a>
+          <a href="body.html#progress-body">состав тела</a>
+          <a href="body.html#progress-strength">силовые</a>
+          <a href="body.html#progress-load">мышечная нагрузка</a>
+          <a href="body.html#progress-measures">обхваты</a>
+          <a href="body.html#progress-goals">цели</a>
+        </nav>
+        <div class="progress-grid">
+          <section class="surface progress-weight" id="progress-weight">
+            <div class="heading">
+              <h2>динамика веса</h2>
+              <span class="aux">17–23 декабря</span>
+            </div>
+            <div class="metric-main">
+              <span class="digits">63,1</span>
+              <span class="unit">кг</span>
+            </div>
+            <p class="metric-sub">среднее за 7 дней · 63,3 кг</p>
+            <figure class="chart-wrap" role="img" aria-label="фактический вес и скользящее среднее за 17–23 декабря">
+              <div class="axis-y">
+                <span>63,9</span>
+                <span>63,5</span>
+                <span>63,1</span>
+                <span>62,7</span>
+              </div>
+              <div class="chart-plot">
+                <span class="plot-line avg plot-line-value-7"></span>
+                <span class="plot-line plot-line-value-8"></span>
+                <span class="plot-dot plot-dot-value-9"></span>
+                <span class="plot-dot plot-dot-value-10"></span>
+                <span class="plot-dot plot-dot-value-11"></span>
+                <span class="plot-dot plot-dot-value-12"></span>
+                <span class="plot-dot plot-dot-value-13"></span>
+                <span class="plot-dot plot-dot-value-14"></span>
+                <span class="plot-dot plot-dot-value-15"></span>
+              </div>
+              <figcaption class="plot-labels"><span>17 дек.</span><span>20 дек.</span><span>23 дек.</span></figcaption>
+            </figure>
+            <div class="chart-legend">
+              <span class="chart-key"><i></i> фактический вес</span>
+              <span class="chart-key avg"><i></i> среднее за 7 дней</span>
+            </div>
+            <details class="data-details">
+              <summary>значения измерений</summary>
+              <table class="compact-data">
+                <thead>
+                  <tr>
+                    <th>дата</th>
+                    <th>вес, кг</th>
+                    <th>среднее, кг</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>17 дек.</td>
+                    <td>63,6</td>
+                    <td>63,7</td>
+                  </tr>
+                  <tr>
+                    <td>18 дек.</td>
+                    <td>63,5</td>
+                    <td>63,7</td>
+                  </tr>
+                  <tr>
+                    <td>19 дек.</td>
+                    <td>63,4</td>
+                    <td>63,6</td>
+                  </tr>
+                  <tr>
+                    <td>20 дек.</td>
+                    <td>63,3</td>
+                    <td>63,5</td>
+                  </tr>
+                  <tr>
+                    <td>21 дек.</td>
+                    <td>63,2</td>
+                    <td>63,5</td>
+                  </tr>
+                  <tr>
+                    <td>22 дек.</td>
+                    <td>63,3</td>
+                    <td>63,4</td>
+                  </tr>
+                  <tr>
+                    <td>23 дек.</td>
+                    <td>63,1</td>
+                    <td>63,3</td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
+          </section>
+          <section class="surface progress-body" id="progress-body">
+            <div class="heading">
+              <h2>состав тела</h2>
+              <span class="aux">19 декабря</span>
+            </div>
+            <p class="label">InBody · отчёт</p>
+            <div class="body-metric-main">
+              <div>
+                <span class="digits">26,2</span>
+                <span class="unit">кг</span>
+                <p class="label">масса скелетных мышц</p>
+              </div>
+            </div>
+            <div class="body-metric-list">
+              <div class="body-metric-row">
+                <span>жировая масса</span>
+                <span><span class="digits">20,1</span><small>кг</small></span>
+              </div>
+              <div class="body-metric-row">
+                <span>процент жира</span>
+                <span><span class="digits">29,3</span><small>%</small></span>
+              </div>
+              <div class="body-metric-row">
+                <span>безжировая масса</span>
+                <span><span class="digits">48,5</span><small>кг</small></span>
+              </div>
+            </div>
+            <p class="label">оценочные данные анализатора; условия измерения важны для сравнения.</p>
+            <div class="progress-actions">
+              <a class="button" href="inbody-add.html">+ отчёт</a>
+            </div>
+            <details class="data-details">
+              <summary>сегментарные данные</summary>
+              <table class="compact-data">
+                <thead>
+                  <tr>
+                    <th>сегмент</th>
+                    <th>безжировая масса, кг</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>левая рука</td>
+                    <td>2,4</td>
+                  </tr>
+                  <tr>
+                    <td>правая рука</td>
+                    <td>2,5</td>
+                  </tr>
+                  <tr>
+                    <td>туловище</td>
+                    <td>21,0</td>
+                  </tr>
+                  <tr>
+                    <td>левая нога</td>
+                    <td>7,7</td>
+                  </tr>
+                  <tr>
+                    <td>правая нога</td>
+                    <td>7,8</td>
+                  </tr>
+                </tbody>
+              </table>
+            </details>
+            <details class="data-details">
+              <summary>история состава тела</summary>
+              <table class="compact-data">
+                <thead>
+                  <tr>
+                    <th>дата</th>
+                    <th>жир, кг</th>
+                    <th>мышцы, кг</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>5 дек.</td>
+                    <td>21,3</td>
+                    <td>25,8</td>
+                  </tr>
+                  <tr>
+                    <td>12 дек.</td>
+                    <td>20,7</td>
+                    <td>26,0</td>
+                  </tr>
+                  <tr>
+                    <td>19 дек.</td>
+                    <td>20,1</td>
+                    <td>26,2</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="label">отчёты одного анализатора.</p>
+            </details>
+          </section>
+          <section class="surface progress-strength" id="progress-strength">
+            <div class="heading">
+              <h2>силовые показатели</h2>
+              <span class="aux">декабрь</span>
+            </div>
+            <p class="label">ягодичный мост · тренажёр</p>
+            <div class="metric-main">
+              <span class="digits">95</span>
+              <span class="unit">кг × 10</span>
+            </div>
+            <p class="metric-sub">последняя тренировка · RIR 2</p>
+            <figure aria-label="четыре тренировки, вес при 10 повторениях: 87,5; 90; 92,5; 95 кг">
+              <div class="strength-bars">
+                <div class="strength-bar">
+                  <span>87,5</span>
+                  <i class="i-value-16"></i>
+                </div>
+                <div class="strength-bar">
+                  <span>90</span>
+                  <i class="i-value-17"></i>
+                </div>
+                <div class="strength-bar">
+                  <span>92,5</span>
+                  <i class="i-value-18"></i>
+                </div>
+                <div class="strength-bar">
+                  <span>95</span>
+                  <i class="i-value-19"></i>
+                </div>
+              </div>
+              <figcaption class="strength-dates"><span>3 дек.</span><span>9 дек.</span><span>15 дек.</span><span>21 дек.</span></figcaption>
+            </figure>
+            <p class="metric-sub">сопоставимые подходы: 10 повторений · RIR 2</p>
+          </section>
+          <section class="surface progress-load" id="progress-load">
+            <div class="heading">
+              <h2>мышечная нагрузка</h2>
+              <span class="aux">21–23 декабря</span>
+            </div>
+            <p class="load-summary">календарная неделя · завершённые рабочие подходы</p>
+            <table class="compact-data">
+              <thead>
+                <tr>
+                  <th>мышцы</th>
+                  <th>прямые</th>
+                  <th>косвенные</th>
+                  <th>взвешенные</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>ягодичные</td>
+                  <td>6</td>
+                  <td>2</td>
+                  <td>7</td>
+                </tr>
+                <tr>
+                  <td>квадрицепс</td>
+                  <td>3</td>
+                  <td>2</td>
+                  <td>4</td>
+                </tr>
+                <tr>
+                  <td>спина</td>
+                  <td>5</td>
+                  <td>1</td>
+                  <td>5,5</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="metric-sub">взвешенные = прямые + 0,5 × косвенные. условный показатель, не физиологическая мера нагрузки.</p>
+          </section>
+          <section class="surface progress-measures" id="progress-measures">
+            <div class="heading">
+              <h2>антропометрия</h2>
+              <span class="aux">19 декабря</span>
+            </div>
+            <table class="compact-data">
+              <thead>
+                <tr>
+                  <th>точка</th>
+                  <th>19 дек.</th>
+                  <th>5 дек.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>талия</td>
+                  <td>75 см</td>
+                  <td>76 см</td>
+                </tr>
+                <tr>
+                  <td>бёдра</td>
+                  <td>101 см</td>
+                  <td>100 см</td>
+                </tr>
+                <tr>
+                  <td>бедро, левое</td>
+                  <td>56 см</td>
+                  <td>56 см</td>
+                </tr>
+                <tr>
+                  <td>бедро, правое</td>
+                  <td>56 см</td>
+                  <td>55 см</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="progress-actions">
+              <a class="button" href="measurement-add.html">+ обхват</a>
+            </div>
+          </section>
+          <section class="surface progress-goals" id="progress-goals">
+            <div class="heading">
+              <h2>результаты целей</h2>
+              <span class="aux">активные</span>
+            </div>
+            <div class="goal-line">
+              <h3>силовая прогрессия</h3>
+              <div class="metric-main">
+                <span class="digits">95/100</span>
+                <span class="unit">кг</span>
+              </div>
+              <p>90 → 95 кг · +5 кг · 10 повторений, RIR 2</p>
+              <a class="section-link" href="goal-strength.html">подробнее ›</a>
+            </div>
+            <div class="goal-line">
+              <h3>рекомпозиция</h3>
+              <div class="goal-metrics">
+                <div class="goal-metric">
+                  <div>
+                    <p class="label">жировая масса</p>
+                    <p class="goal-delta">−1,2 кг</p>
+                    <p class="metric-sub">21,3 → 20,1 кг</p>
+                    <p class="label goal-dates">5 дек. — 19 дек.</p>
+                  </div>
+                  <figure class="goal-chart " role="img" aria-label="жировая масса: 5 дек.: 21,3; 12 дек.: 20,7; 19 дек.: 20,1">
+                    <div class="goal-chart-plot">
+                      <span class="trend-line trend-line-value-20"></span>
+                      <i class="trend-dot trend-dot-value-21"></i>
+                      <i class="trend-dot trend-dot-value-22"></i>
+                      <i class="trend-dot trend-dot-value-23"></i>
+                    </div>
+                  </figure>
+                </div>
+                <div class="goal-metric">
+                  <div>
+                    <p class="label">масса скелетных мышц</p>
+                    <p class="goal-delta">+0,4 кг</p>
+                    <p class="metric-sub">25,8 → 26,2 кг</p>
+                    <p class="label goal-dates">5 дек. — 19 дек.</p>
+                  </div>
+                  <figure class="goal-chart " role="img" aria-label="масса скелетных мышц: 5 дек.: 25,8; 12 дек.: 26,0; 19 дек.: 26,2">
+                    <div class="goal-chart-plot">
+                      <span class="trend-line trend-line-value-24"></span>
+                      <i class="trend-dot trend-dot-value-25"></i>
+                      <i class="trend-dot trend-dot-value-22"></i>
+                      <i class="trend-dot trend-dot-value-26"></i>
+                    </div>
+                  </figure>
+                </div>
+                <div class="goal-metric">
+                  <div>
+                    <p class="label">масса тела</p>
+                    <p class="goal-delta">−0,5 кг</p>
+                    <p class="metric-sub">63,6 → 63,1 кг</p>
+                    <p class="label goal-dates">17 дек. — 23 дек.</p>
+                  </div>
+                  <figure class="goal-chart " role="img" aria-label="масса тела: 17 дек.: 63,6; 18 дек.: 63,5; 19 дек.: 63,4; 20 дек.: 63,3; 21 дек.: 63,2; 22 дек.: 63,3; 23 дек.: 63,1">
+                    <div class="goal-chart-plot">
+                      <span class="trend-line trend-line-value-27"></span>
+                      <i class="trend-dot trend-dot-value-21"></i>
+                      <i class="trend-dot trend-dot-value-28"></i>
+                      <i class="trend-dot trend-dot-value-29"></i>
+                      <i class="trend-dot trend-dot-value-30"></i>
+                      <i class="trend-dot trend-dot-value-31"></i>
+                      <i class="trend-dot trend-dot-value-32"></i>
+                      <i class="trend-dot trend-dot-value-23"></i>
+                    </div>
+                  </figure>
+                </div>
+                <div class="goal-metric">
+                  <div>
+                    <p class="label">ягодичный мост</p>
+                    <p class="goal-delta">+5 кг</p>
+                    <p class="metric-sub">90 → 95 кг</p>
+                    <p class="label goal-dates">9 дек. — 21 дек.</p>
+                  </div>
+                  <figure class="goal-chart " role="img" aria-label="ягодичный мост: 9 дек.: 90; 15 дек.: 92,5; 21 дек.: 95">
+                    <div class="goal-chart-plot">
+                      <span class="trend-line trend-line-value-24"></span>
+                      <i class="trend-dot trend-dot-value-25"></i>
+                      <i class="trend-dot trend-dot-value-22"></i>
+                      <i class="trend-dot trend-dot-value-26"></i>
+                    </div>
+                  </figure>
+                </div>
+                <div class="goal-metric">
+                  <div>
+                    <p class="label">окружность талии</p>
+                    <p class="goal-delta">−1 см</p>
+                    <p class="metric-sub">76 → 75 см</p>
+                    <p class="label goal-dates">5 дек. — 19 дек.</p>
+                  </div>
+                  <p class="label two-points">2 измерения</p>
+                </div>
+              </div>
+              <a class="section-link" href="goal-recomposition.html">подробнее ›</a>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="основные разделы">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+        </li>
+        <li>
+          <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+        </li>
+        <li>
+          <a href="body.html" class="nav-item" aria-current="page"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+        </li>
+        <li>
+          <a href="plan.html" class="nav-item"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+        </li>
+      </ul>
+    </nav>
+  </body>
+</html>

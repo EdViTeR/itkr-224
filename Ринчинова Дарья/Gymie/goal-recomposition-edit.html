@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>план — Gymie</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="боковая навигация">
+        <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span class="wordmark">gymie<span class="brand-accent">.</span></span></a>
+        <nav aria-label="основные разделы">
+          <ul class="nav">
+            <li>
+              <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+            </li>
+            <li>
+              <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+            </li>
+            <li>
+              <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+            </li>
+            <li>
+              <a href="plan.html" class="nav-item" aria-current="page"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-meta">
+          <a class="nav-item" href="profile.html"><span class="icon settings" aria-hidden="true">⚙︎</span><span class="nav-label">настройки</span></a>
+        </div>
+      </aside>
+      <main class="main view" id="view-plan">
+        <div class="mobile-brand">
+          <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span>gymie<span class="span-value-1">.</span></span></a>
+          <a class="mobile-settings" href="profile.html" aria-label="настройки">настройки</a>
+        </div>
+        <header class="topbar view-title">
+          <div>
+            <p class="date">тренировочное планирование</p>
+            <h1>план</h1>
+          </div>
+          <div class="top-actions">
+            <a class="button" href="plan-event.html"><span class="plus">+</span> тренировка</a>
+          </div>
+        </header>
+        <nav class="training-tabs plan-tabs" aria-label="подразделы плана">
+          <a href="plan.html">календарь</a>
+          <a href="programs.html">программы</a>
+          <a href="goals.html" aria-current="page">цели</a>
+          <a href="specialization.html">специализация</a>
+        </nav>
+        <section class="plan-subview" id="plan-goal-recomp">
+          <a class="detail-back" href="goals.html">‹ цели</a>
+          <article class="surface editor plan-form goal-form">
+            <div class="detail-heading">
+              <h2>редактирование цели</h2>
+              <p>изменения не сохраняются</p>
+            </div>
+            <div class="plan-form-grid">
+              <label class="editor-control">название<input type="text" value="рекомпозиция" placeholder="моя цель"></label>
+              <label class="editor-control">метрика<select class="goal-type">
+                  <option value="strength">силовой результат</option>
+                  <option value="weight">масса тела</option>
+                  <option value="circ">обхват</option>
+                  <option value="composition">состав тела</option>
+                  <option value="recomp" selected>рекомпозиция</option>
+                  <option value="other">своя метрика</option>
+                </select></label>
+              <label class="editor-control">дата начала<input type="date" value="2026-12-05"></label>
+              <label class="editor-control">срок, необязательно<input type="date"></label>
+              <label class="editor-control">состояние<select>
+                  <option value="active">активная</option>
+                  <option value="archived">в архиве</option>
+                </select></label>
+            </div>
+            <div class="plan-form-section goal-single">
+              <h3>показатель и значения</h3>
+              <div class="plan-form-grid">
+                <label class="editor-control wide">показатель / упражнение<input type="text" value="" placeholder="например, упражнение или точка замера"></label>
+                <label class="editor-control">исходное значение<input type="number" step="any" value=""></label>
+                <label class="editor-control">целевое значение<input type="number" step="any" value=""></label>
+                <label class="editor-control">единица измерения<input type="text" value="" placeholder="кг, см, % и др."></label>
+              </div>
+            </div>
+            <div class="plan-form-section goal-recomp">
+              <h3>самостоятельные показатели</h3>
+              <p class="label">выбери метрики, которые нужно сравнивать</p>
+              <label class="checkbox-line"><input type="checkbox" checked>жировая масса</label>
+              <label class="checkbox-line"><input type="checkbox" checked>мышечная масса</label>
+              <label class="checkbox-line"><input type="checkbox" checked>обхваты</label>
+              <label class="checkbox-line"><input type="checkbox" checked>силовые результаты</label>
+              <p class="plan-status-note">начальные значения и индивидуальные цели фиксируются для каждой метрики отдельно. общего процента рекомпозиции нет.</p>
+              <p class="label">исходные результаты берутся из истории; целевые значения можно добавить для каждого показателя.</p>
+            </div>
+            <div class="plan-form-section">
+              <label class="editor-control">заметка<textarea placeholder="необязательно"></textarea></label>
+            </div>
+            <div class="editor-actions">
+              <span class="label">предпросмотр цели</span>
+              <a class="button pink-button" href="goals.html">к целям</a>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="основные разделы">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+        </li>
+        <li>
+          <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+        </li>
+        <li>
+          <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+        </li>
+        <li>
+          <a href="plan.html" class="nav-item" aria-current="page"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+        </li>
+      </ul>
+    </nav>
+  </body>
+</html>

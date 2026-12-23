@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>план — Gymie</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="shell">
+      <aside class="sidebar" aria-label="боковая навигация">
+        <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span class="wordmark">gymie<span class="brand-accent">.</span></span></a>
+        <nav aria-label="основные разделы">
+          <ul class="nav">
+            <li>
+              <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+            </li>
+            <li>
+              <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+            </li>
+            <li>
+              <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+            </li>
+            <li>
+              <a href="plan.html" class="nav-item" aria-current="page"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="sidebar-meta">
+          <a class="nav-item" href="profile.html"><span class="icon settings" aria-hidden="true">⚙︎</span><span class="nav-label">настройки</span></a>
+        </div>
+      </aside>
+      <main class="main view" id="view-plan">
+        <div class="mobile-brand">
+          <a class="brand" href="index.html"><span class="brand-orb" aria-hidden="true"></span><span>gymie<span class="span-value-1">.</span></span></a>
+          <a class="mobile-settings" href="profile.html" aria-label="настройки">настройки</a>
+        </div>
+        <header class="topbar view-title">
+          <div>
+            <p class="date">тренировочное планирование</p>
+            <h1>план</h1>
+          </div>
+          <div class="top-actions">
+            <a class="button" href="plan-event.html"><span class="plus">+</span> тренировка</a>
+          </div>
+        </header>
+        <nav class="training-tabs plan-tabs" aria-label="подразделы плана">
+          <a href="plan.html">календарь</a>
+          <a href="programs.html">программы</a>
+          <a href="goals.html">цели</a>
+          <a href="specialization.html" aria-current="page">специализация</a>
+        </nav>
+        <section class="plan-subview" id="plan-specialization">
+          <article class="surface plan-special-title">
+            <div>
+              <p class="label">текущий цикл</p>
+              <h2>акцент на ягодичные</h2>
+              <p class="label">21 декабря – 31 января · 6 недель</p>
+              <div class="template-actions">
+                <a class="button pink-button" href="specialization-edit.html">редактировать цикл</a>
+                <a class="button muted-on-dark" href="body.html#progress-load">анализ нагрузки</a>
+              </div>
+            </div>
+            <div>
+              <span class="digits">01/06</span>
+              <p class="label">неделя цикла</p>
+            </div>
+          </article>
+          <div class="special-grid">
+            <article class="surface special-card">
+              <span class="muscle-chip">приоритет</span>
+              <h3>ягодичные</h3>
+              <div class="metric-main">
+                <span class="digits">7</span>
+                <span class="unit">подх.</span>
+              </div>
+              <p class="label">факт за 21–23 дек. · взвешенные</p>
+              <div class="target-track target-track-value-36" aria-label="факт 7, индивидуальный диапазон 12–16">
+                <span class="target-zone"></span>
+                <span class="actual-dot"></span>
+              </div>
+              <p class="label">цель на неделю · 12–16</p>
+            </article>
+            <article class="surface special-card">
+              <span class="muscle-chip">развитие</span>
+              <h3>квадрицепс</h3>
+              <div class="metric-main">
+                <span class="digits">4</span>
+                <span class="unit">подх.</span>
+              </div>
+              <p class="label">факт за 21–23 дек. · взвешенные</p>
+              <div class="target-track target-track-value-37" aria-label="факт 4, индивидуальный диапазон 8–12">
+                <span class="target-zone"></span>
+                <span class="actual-dot"></span>
+              </div>
+              <p class="label">цель на неделю · 8–12</p>
+            </article>
+            <article class="surface special-card">
+              <span class="muscle-chip">поддержание</span>
+              <h3>спина</h3>
+              <div class="metric-main">
+                <span class="digits">5,5</span>
+                <span class="unit">подх.</span>
+              </div>
+              <p class="label">факт за 21–23 дек. · взвешенные</p>
+              <div class="target-track target-track-value-38" aria-label="факт 5.5, индивидуальный диапазон 6–10">
+                <span class="target-zone"></span>
+                <span class="actual-dot"></span>
+              </div>
+              <p class="label">цель на неделю · 6–10</p>
+            </article>
+          </div>
+          <article class="surface">
+            <div class="heading">
+              <h2>разгрузка</h2>
+              <span class="aux">не назначена</span>
+            </div>
+            <p class="detail-text">при необходимости можно запланировать разгрузочную неделю вручную. диапазоны выше — пример индивидуальных целей, не универсальная норма; неделя ещё не завершена.</p>
+            <div class="template-actions">
+              <a class="button" href="specialization-edit.html">настройки цикла</a>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <nav class="mobile-nav" aria-label="основные разделы">
+      <ul>
+        <li>
+          <a href="index.html" class="nav-item"><span class="icon home" aria-hidden="true"></span><span class="nav-label">сегодня</span></a>
+        </li>
+        <li>
+          <a href="training.html" class="nav-item"><span class="icon dumbbell" aria-hidden="true"></span><span class="nav-label">тренировки</span></a>
+        </li>
+        <li>
+          <a href="body.html" class="nav-item"><span class="icon chart" aria-hidden="true"></span><span class="nav-label">прогресс</span></a>
+        </li>
+        <li>
+          <a href="plan.html" class="nav-item" aria-current="page"><span class="icon calendar" aria-hidden="true"></span><span class="nav-label">план</span></a>
+        </li>
+      </ul>
+    </nav>
+  </body>
+</html>
