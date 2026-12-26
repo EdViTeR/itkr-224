@@ -1,0 +1,74 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1.0">
+        <title>Каталог — Origami Web</title>
+        <link rel="icon" href="images/crane.png" type="image/png">
+        <link rel="stylesheet" href="css/style.css" />
+    </head>
+    <body class="grid-background">
+        <div class="container">
+            <header class="site-header paper">
+                <a class="logo" href="index.html">Origami Web</a>
+                <nav class="nav">
+                    <a href="index.html">Главная</a><a href="catalog.html" aria-current="page">Каталог</a
+                    ><a href="about.html">Об оригами</a>
+                </nav>
+            </header>
+            <main>
+                <div class="light-on-dark">
+                    <h1>Каталог оригами</h1>
+                    <p>Выберите категорию и откройте инструкцию.</p>
+                </div>
+                <div class="catalog-layout">
+                    <aside class="paper filters">
+                        <h2>Категории</h2>
+                        <a href="#all">Все категории</a><a href="#animals">Животные</a><a href="#birds">Птицы</a
+                        ><a href="#flowers">Цветы</a><a href="#objects">Предметы</a>
+                    </aside>
+                    <div>
+                        <div class="cards">
+                            <a class="card paper" id="animals" href="instructions/fox.html"
+                                ><div class="placeholder">
+                                    <img src="images/fox/fox.jpg">
+                                </div>
+                                <h3>Лиса</h3>
+                                <p>Животные</p>
+                                <span class="btn">Открыть инструкцию</span></a
+                            >
+                            <a class="card paper" id="birds" href="instructions/swan.html"
+                                ><div class="placeholder">
+                                    <img src="images/swan/swan.jpg">
+                                </div>
+                                <h3>Лебедь</h3>
+                                <p>Птицы</p>
+                                <span class="btn">Открыть инструкцию</span></a
+                            >
+                            <a class="card paper" id="flowers" href="instructions/rose.html"
+                                ><div class="placeholder">
+                                    <img src="images/rose/rose.jpg">
+                                </div>
+                                <h3>Роза</h3>
+                                <p>Цветы</p>
+                                <span class="btn">Открыть инструкцию</span></a
+                            >
+                            <a class="card paper" id="objects" href="instructions/heart.html"
+                                ><div class="placeholder">
+                                    <img src="images/heart/heart.jpg">
+                                </div>
+                                <h3>Сердце</h3>
+                                <p>Предметы</p>
+                                <span class="btn">Открыть инструкцию</span></a
+                            >
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        <footer class="footer">
+            <div class="container"><span>Origami Web</span><a href="index.html">На главную</a></div>
+        </footer>
+    </body>
+</html>
